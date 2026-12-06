@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\small
+\caption{Main effect by fumble type, and self vs. teammate recovery (pp)}
+\label{tab:type}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & n & clusters & estimate & se & ci\_low & ci\_high & p\_value \\
+specification &  &  &  &  &  &  &  \\
+\midrule
+Preferred specification (strict) & 507 & 207 & -12.099 & 3.351 & -18.707 & -5.491 & 0.000 \\
+  + fumble-type controls & 507 & 207 & -12.169 & 3.373 & -18.819 & -5.520 & 0.000 \\
+Forced fumbles only & 485 & 204 & -13.800 & 3.412 & -20.528 & -7.072 & 0.000 \\
+Ball out at or behind the line to 4 yards & 349 & 166 & -10.159 & 3.766 & -17.594 & -2.724 & 0.008 \\
+Ball out 5+ yards downfield & 158 & 104 & -14.822 & 8.326 & -31.336 & 1.691 & 0.078 \\
+0–1 defenders on the tackle & 421 & 185 & -10.980 & 3.706 & -18.291 & -3.668 & 0.003 \\
+2+ defenders on the tackle & 86 & 68 & -29.096 & 10.427 & -49.908 & -8.285 & 0.007 \\
+Self vs. teammate recovery: unadjusted & 212 & 137 & -6.276 & 4.960 & -16.085 & 3.533 & 0.208 \\
+Self vs. teammate recovery: covariates + FE & 195 & 124 & -2.962 & 4.761 & -12.386 & 6.463 & 0.535 \\
+\bottomrule
+\end{tabular}
+\end{table}

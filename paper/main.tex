@@ -1,0 +1,703 @@
+\documentclass[11pt]{article}
+
+% ---------- packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{threeparttable}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black}
+\graphicspath{{figures/}}
+\setstretch{1.08}
+\captionsetup{font=small, labelfont=bf}
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabular}{\footnotesize}
+\newcommand{\pp}{percentage points}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{\textbf{Fooled by the Bounce?\\ Outcome Bias in NFL Running-Back Workload After Fumbles}}
+\author{\todo{Your name}\\ \todo{Course, institution}}
+\date{Draft of \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+When a running back fumbles, which team ends up with the ball is largely a matter of luck. A coach who is evaluating the runner's ball security should therefore respond to the fumble, not to the bounce. Using every regular-season NFL play from 2010 to 2025 (nflverse play-by-play data), I construct 681 running-back fumbles in the first three quarters and estimate a difference-in-differences: the change in the runner's share of his team's rushing attempts from before to after the fumble, for fumbles the defense recovered (treated) relative to fumbles a teammate recovered (control). The simple difference-in-differences is $-11.5$ \pp{}; with pre-event controls, losing the ball is associated with an additional drop of 12.1 \pp{} in the runner's share of his team's next five carries (95\% CI $[-18.7,-5.5]$; player-clustered), equivalent to roughly one lost carry in five. An event-study version shows the gap opening immediately after the fumble and persisting through the following five carries. The recovery outcome is unpredictable from pre-event information (cross-validated AUC $\approx 0.5$), does not predict the runner's future fumble rate, and does not predict worse efficiency on his subsequent carries, so the response is difficult to rationalize as Bayesian updating or as a reaction to a shaken player. The penalty is concentrated in the third quarter, is larger for later-round and less established players, and disappears by the next game. A companion analysis of interception-worthy throws (FTN charting, 2022--2025) finds an analogous pattern for quarterbacks: offenses become more conservative after an interception-worthy throw only when the defender actually holds on. The results add play-level, player-specific evidence of outcome bias to a literature that has relied on narrow wins and losses.
+\end{abstract}
+
+\vspace{1em}
+\noindent\textbf{Keywords:} outcome bias; behavioral economics; sports analytics; personnel decisions; NFL.
+
+\newpage
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+On September 27, 2026, the Seattle Seahawks pulled rookie running back Jadarian Price for the remainder of the first half after he lost a fumble that Washington recovered; head coach Mike Macdonald later confirmed that the benching was deliberate and was meant to let the player settle down before returning after halftime \citep{heavy2026price}. Reactions of this kind are so routine that they rarely provoke comment. Yet the decision embeds a subtle inference problem. A fumble is informative about a player's ball security. Whether the ball then bounces to a defender or to a teammate is, to a first approximation, not. If coaches punish the same mistake more severely when it happens to be followed by a bad bounce, they are conditioning a personnel decision on noise.
+
+This paper asks whether they do. Judging a decision by its outcome rather than by the quality of the decision itself is known as \emph{outcome bias} \citep{baron1988outcome}, and it has been documented in laboratory settings, medical evaluations, and, increasingly, in field data from professional sports \citep{lefgren2015sticking, meier2023replication, gauriot2019fooled, ferguson2025supervisors}. The sports evidence has typically exploited narrow wins and losses: because a one-point loss and a one-point win are nearly equally informative about team quality, any discontinuity in coaches' behavior at the zero margin is attributed to the outcome label rather than to information. That design has a limitation for questions about individual players. In a narrow loss, every player's contribution is diffuse, so the design speaks to team-level strategy revisions rather than to who is held responsible.
+
+Fumble recoveries provide a sharper experiment. The mistake, the fumble, is committed by an identifiable player, and the outcome, the recovery, is decided by a bounce that the player does not control. Analysts have long noted that who recovers a loose ball is close to a coin flip: team recovery rates are essentially uncorrelated from one season to the next, and recovery is treated as luck in most public prediction models \citep{stuart2012fumbles, waters2013bench}. I verify the assumption directly in the sample: a flexible model given everything observable before the ball hits the ground cannot predict which team recovers (out-of-sample AUC between 0.47 and 0.51).
+
+Using nflverse play-by-play data for all regular-season games from 2010 through 2025, I identify the first fumble by a running back in each team-game and measure the runner's share of his team's running-back carries in the five carries before the fumble and in the five carries after the possession on which it occurred. Measuring workload as a \emph{share} of the team's own carries rather than as a count is essential, because a turnover changes the score and the number of possessions, which mechanically changes how often any back carries the ball. The main comparison is between fumbles recovered by the defense and fumbles recovered by a teammate of the fumbler, a strict comparison that excludes self-recoveries (which may signal a less severe fumble) and fumbles that roll out of bounds (which are retained by rule).
+
+The empirical design is a difference-in-differences. The ``treated'' events are fumbles the defense recovers and the ``control'' events are fumbles a teammate recovers; the first difference is the change in the runner's carry share from before to after the fumble, and the second is the difference in that change between the two groups. An event-study plot extends the comparison to two windows before and two windows after the fumble.
+
+The runner's share falls after either kind of fumble, but it falls far more after a lost one. The simple difference-in-differences in the strict sample is $-11.5$ \pp{}, and with pre-event covariates the estimate is $-12.1$ \pp{} (player-clustered 95\% CI $[-18.7,-5.5]$), against a baseline share of about 57 percent; the broad comparison with all retained fumbles gives $-9.3$ \pp{}. The gap survives season, team, and player fixed effects, alternative windows, and alternative clustering. It is concentrated in the third quarter, where a benching can plausibly last the rest of the game, and it is larger for later-round picks, rookies, and backs who were not already carrying the bulk of the workload. It is also short-lived: by the next game, carry shares and offensive snap shares of the two groups are indistinguishable.
+
+Two further tests distinguish outcome bias from rational updating. First, the recovery outcome does not predict the runner's fumble rate over his next 150 carries (coefficient $-0.03$ fumbles per 100 carries, CI $[-0.13, 0.06]$), whereas his pre-existing career fumble rate does carry positive (if imprecise) predictive weight. Second, runners who lost a fumble do not perform worse on their subsequent carries in the same game or in the next game than runners whose fumble was recovered, which speaks against the ``let him settle down'' justification. A separate extension using FTN's charting of interception-worthy throws finds that offenses become more conservative and quarterbacks lose a small share of remaining dropbacks after an interception-worthy throw \emph{only} when it is actually intercepted, and that interceptions on throws that were not interception-worthy produce the same response as interceptions on throws that were. In both settings, decision-makers respond to the outcome, not to the quality of the underlying act.
+
+\subsection{Background: why the bounce should not matter}
+\label{sec:framework}
+
+Consider a coach who allocates carries between a running back $i$ and his alternatives. The coach's willingness to use $i$ depends on a belief about $i$'s ball security, $\theta_i$, among other attributes. A fumble on a carry is a signal about $\theta_i$: it raises the posterior probability that $i$ is fumble-prone. Conditional on the fumble, the recovery $R \in \{\text{lost}, \text{retained}\}$ is determined by the trajectory of the ball and the positions of twenty-two players, none of which the runner controls once the ball is loose. If $R$ is independent of $\theta_i$ given the fumble and the observable circumstances, then a Bayesian coach's posterior about $\theta_i$, and hence the personnel decision that depends on it, should not depend on $R$.
+
+There are three reasons the workload response could legitimately depend on $R$ without any bias. First, a lost fumble changes the state of the game. The offense leaves the field, the score may change, and the team's subsequent play-calling may shift toward the pass. This is a real effect of the outcome on the \emph{team's} decisions, not on the evaluation of the player, and I address it by measuring the runner's share of his own team's carries and by starting the post-window on a later possession for both groups. Second, the recovery could be informative after all, for example if lost fumbles are on average more careless fumbles. I test this by asking whether $R$ predicts future fumbling. Third, the coach may believe that a player who has just cost his team possession is rattled and will perform worse for a while. I test this by asking whether $R$ predicts the runner's efficiency on his subsequent carries.
+
+These considerations give six hypotheses:
+\begin{itemize}[nosep]
+\item[\textbf{H1}] (Workload penalty.) Conditional on the fumble and pre-event covariates, the runner's share of his team's subsequent carries falls more after a lost fumble than after a retained one.
+\item[\textbf{H2}] (Persistence.) The penalty is concentrated within the game and does not carry over to the next game.
+\item[\textbf{H3}] (Uninformative outcome.) The recovery outcome does not predict the runner's future fumble rate.
+\item[\textbf{H4}] (No rattled-player effect.) The recovery outcome does not predict the runner's efficiency on subsequent carries.
+\item[\textbf{H5}] (Status.) The penalty is smaller for players with more status---higher draft capital, more experience, and a larger pre-existing workload.
+\item[\textbf{H6}] (Generality.) An analogous pattern holds for quarterbacks: offensive responses to an interception-worthy throw depend on whether the throw was actually intercepted.
+\end{itemize}
+H1 together with H3 and H4 is the signature of outcome bias; H1 without H3 or H4 would be consistent with rational updating.
+
+The paper proceeds as follows. Section~\ref{sec:lit} reviews the literature on outcome bias and on decision-making in the NFL. Section~\ref{sec:data} describes the data and sample construction. Section~\ref{sec:strategy} sets out the difference-in-differences and event-study methodology and the identifying assumptions. Section~\ref{sec:results} presents the results, and Section~\ref{sec:robust} the robustness checks. Section~\ref{sec:discussion} interprets the findings, discusses alternative explanations and limitations, and Section~\ref{sec:conclusion} concludes.
+
+% =====================================================================
+\section{Literature Review}
+\label{sec:lit}
+
+\subsection{Outcome bias}
+
+\citet{baron1988outcome} showed experimentally that people rate the same decision as better when it is followed by a good outcome than by a bad one, even when the outcome carries no information about the decision's quality. The phenomenon is closely related to hindsight bias and to what practitioners in poker and finance call ``resulting.'' Economic models of rational learning imply that an evaluator should update on outcomes only to the extent that outcomes are informative about the underlying quality; conditioning on pure noise is a departure from Bayesian updating that can distort incentives, because agents are then rewarded and punished for luck.
+
+\subsection{Field evidence from sports}
+
+Sports have become the leading field setting for testing outcome bias because outcomes are public, frequent, and often decided by small margins. \citet{lefgren2015sticking} showed that NBA coaches are more likely to change their starting lineup after a narrow loss than after a narrow win, even though a one-point margin is essentially uninformative about the lineup's quality. \citet{meier2023replication} replicated this result and extended it to the WNBA, college basketball, and the NFL, concluding that outcome bias in coaching decisions is credible and robust, if somewhat weaker in recent seasons. \citet{gauriot2019fooled} used shots that hit the goalpost in professional soccer, some of which rebound in and some of which rebound out, to show that players' performance ratings reward the lucky outcome, and \citet{kausel2019outcome} documented outcome bias in subjective ratings of goalkeepers. In a field study of coaches' evaluations of professional football players, \citet{ferguson2025supervisors} found that ratings fall sharply and subordinate turnover roughly triples after narrow losses relative to narrow wins. Closest to the NFL setting, \citet{roach2024updating} found that head coaches become less likely to attempt a fourth-down conversion after failing one earlier in the same game, an over-reaction to a negative outcome that lowers subsequent conversion rates conditional on attempting. \citet{flepp2024league} showed that betting markets, too, under-react to the luck component of soccer results.
+
+The present study differs from this literature in the unit of randomization. Narrow win/loss designs randomize a \emph{team} outcome and study \emph{team} strategy. The fumble design randomizes an outcome attached to a \emph{single} identifiable mistake by a \emph{single} player, and studies the personnel decision taken about that player. This is closer to the workplace question that motivates much of the outcome-bias literature: are individual employees held accountable for luck? It also permits tests of persistence, of the information content of the outcome, and of heterogeneity by the player's status.
+
+\subsection{Decision-making in the NFL}
+
+A separate literature documents systematic departures from optimal decision-making by NFL teams. \citet{romer2006firms} showed that coaches punt and kick far more often on fourth down than expected-points calculations recommend; subsequent work has confirmed the conservatism while offering more nuanced accounts based on risk preferences \citep{sandholtz2024risk}. \citet{massey2013loser} showed that teams systematically overvalue early draft picks, and \citet{kovash2009minimax} showed that play-calling exhibits negative serial correlation and too little passing relative to minimax predictions. Personnel decisions specifically have been linked to sunk costs: \citet{staw1995sunk} found that NBA teams give more playing time to high draft picks conditional on performance, and the draft-round heterogeneity examined below is a direct analog.
+
+\subsection{Fumbles and their recovery}
+
+Public football analytics has treated fumble recovery as luck for over a decade. Recovery rates vary by fumble type---the defense recovers a larger share of loose balls in the open field than of muffed snaps---but conditional on type they are close to even and show no persistence at the team level \citep{stuart2012fumbles}. \citet{waters2013bench} asked directly whether teams should bench a fumbling running back and found little evidence that a recent fumble predicts future fumbling. This paper takes the natural next step: rather than asking whether the fumble is informative, it asks whether coaches respond to the part of the event that is \emph{not}.
+
+% =====================================================================
+\section{Data}
+\label{sec:data}
+
+\subsection{Sources}
+
+All data are public. Play-by-play data come from the nflverse project's releases of nflfastR data \citep{carl2022nflfastr, nflverse}, which provide one row per play with the identity of the rusher, fumble and recovery fields (which player fumbled, which team and player recovered, whether the fumble was forced or went out of bounds), the game state (quarter, clock, down, distance, field position, score), and model-based quantities including expected points added (EPA), win probability (WP), and the probability that a play is a pass given the situation (\texttt{xpass}) together with the realized pass-rate-over-expected (\texttt{pass\_oe}). Season rosters supply season-specific positions; the player master file supplies draft round and rookie season; Pro-Football-Reference snap counts (via nflverse, 2013 onward) supply offensive snap shares by game; and FTN Fantasy's manual charting (via nflverse, 2022 onward) supplies the interception-worthy flag used in the extension. The analysis covers the sixteen regular seasons from 2010 to 2025.
+
+\subsection{Eligible carries and the team carry sequence}
+
+An \emph{eligible carry} is a regular-season official rush attempt by a player listed as a running back, halfback, or fullback on that season's roster (or in the player master file if the roster position is missing), excluding kneel-downs, aborted plays, plays with a penalty, and plays recorded as \texttt{no\_play}. This yields 184,701 eligible carries and 1,530 carries on which the rusher was charged with a fumble. Within each team-game, eligible carries are ordered by play identifier; this ordered sequence of the team's running-back carries is the denominator for all carry-share outcomes.
+
+\subsection{Events and recovery categories}
+
+An \emph{event} is the first eligible carry in a team-game on which the rusher is the only player charged with a fumble, the play is not a lateral, and the play does not end in an offensive touchdown. Taking the first fumble per team-game prevents a second fumble from contaminating the post-window. There are 1,353 such events by 345 distinct players. Each event is assigned to one of four recovery categories: \emph{Lost} (the defense recovers; 854 events), \emph{Teammate} (another offensive player recovers; 240), \emph{Self} (the fumbler recovers; 188), and \emph{Out of bounds} (retained by rule; 70). About 95 percent of events are recorded as forced fumbles.
+
+\subsection{Outcomes}
+
+Let $S^-_i$ be the fumbler's share of his team's five eligible carries immediately preceding the fumble, and let $S^+_i$ be his share of the next five eligible team carries that begin on a \emph{later possession} than the fumble. The primary outcome is $\Delta_i = S^+_i - S^-_i$, measured in percentage points; one carry in a five-carry window equals 20 points. The post-window starts on a later possession for both lost and retained fumbles. This matters because after a lost fumble the offense is off the field, whereas after a retained fumble the same drive continues; counting the remainder of the drive only for retained fumbles would mechanically inflate their post-share. Secondary within-game outcomes are the share in the immediately following five carries regardless of possession, in carries six through ten after the possession, and over the rest of the game. Cross-game outcomes are the runner's carry share in the team's next game (relative to the previous game), his offensive snap share in the fumble game and in the next game relative to the previous game (2013 onward), and an indicator for logging any offensive snap in the next game. To test H3 I compute the fumbler's fumble rate over his next 150 eligible carries after the event game; to test H4 I compute his EPA per carry, yards per carry, and success rate on his later-possession carries in the same game and on his carries in the next game.
+
+\subsection{Covariates}
+
+Pre-event covariates include the pre-window share $S^-_i$, the score differential, minutes remaining, down, distance, field position, an indicator for a forced fumble, the runner's yards per carry earlier in the game, the number of team carries before the event, the runner's career fumble rate to date (fumbles per 100 carries over all prior eligible carries since 2010), his career share of prior own fumbles that were retained, his experience (seasons since his rookie season), and draft round. For the quarter-by-quarter and heterogeneity analyses I also use the quarter of the event, whether the team was trailing, whether the game was close before the snap (win probability between 25 and 75 percent), and whether the opponent scored a touchdown before the fumbling team's next offensive play.
+
+\subsection{Analysis samples}
+
+The main sample restricts events to the first three quarters (fourth-quarter fumbles occur in game states dominated by the clock and the score), requires at least five team carries before the event (so that $S^-$ is defined), and requires at least five team carries on later possessions (so that $S^+$ is defined). Table~\ref{tab:flow} traces the sample. The main sample contains 681 events by 257 players, of which 425 are lost fumbles; the strict sample (lost vs.\ teammate recovery) contains 544 events by 230 players. The inclusion rate from the quarter 1--3 sample is similar for lost (64 percent) and retained (69 percent) fumbles.
+
+\begin{table}[htbp]\centering\small
+\caption{Sample construction}
+\label{tab:flow}
+\begin{tabular}{lrr}
+\toprule
+Step & Events & Players \\
+\midrule
+First eligible running-back fumble per team-game, 2010--2025 & 1,353 & 345 \\
+\quad Quarters 1--3 & 1,036 & 298 \\
+\quad At least five team RB carries before the fumble & 762 & 269 \\
+\quad At least five later-possession team RB carries (main sample) & 681 & 257 \\
+\quad Strict sample: lost vs.\ teammate recovery & 544 & 230 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Methodology}
+\label{sec:strategy}
+
+\subsection{Design: a difference-in-differences around the fumble}
+
+The research design is a difference-in-differences (DiD) in the tradition of \citet{card1994minimum}, applied within a game rather than across years. Each fumble is one event. The \emph{treated} events are fumbles recovered by the defense ($\mathrm{Lost}_i = 1$); the \emph{control} events are fumbles recovered by a teammate. The \emph{pre} period is the team's five running-back carries before the fumble and the \emph{post} period is its next five carries on later possessions. Table~\ref{tab:design} lays out the four cells.
+
+\begin{table}[htbp]\centering\small
+\caption{The difference-in-differences design (strict sample means, fumbler's share of team RB carries)}
+\label{tab:design}
+\begin{tabular}{lrrr}
+\toprule
+ & Before (previous 5) & After (next 5) & Change \\
+\midrule
+Treated: defense recovers ($n=425$)   & 60.6 & 47.4 & $-13.2$ \\
+Control: teammate recovers ($n=119$)  & 56.6 & 55.0 & $-1.7$ \\
+\midrule
+Difference-in-differences             &      &      & $-11.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Stacking the two periods for each event, the canonical two-by-two regression is
+\begin{equation}
+S_{iw} = \alpha_i + \delta\,\mathrm{Post}_w + \beta\,(\mathrm{Lost}_i \times \mathrm{Post}_w) + \varepsilon_{iw},
+\label{eq:did}
+\end{equation}
+where $S_{iw}$ is the fumbler's carry share in window $w \in \{\text{pre}, \text{post}\}$ of event $i$ and $\alpha_i$ is an event fixed effect that absorbs the main effect of $\mathrm{Lost}_i$. The coefficient $\beta$ is the DiD estimate: how much more the runner's share changes after a lost fumble than after a retained one. With two periods, equation~\eqref{eq:did} is numerically identical to regressing the change $\Delta_i = S^+_i - S^-_i$ on $\mathrm{Lost}_i$, and I estimate the covariate-adjusted version in that form:
+\begin{equation}
+\Delta_i = \delta + \beta\,\mathrm{Lost}_i + X_i'\gamma + \lambda_{s(i)} + \mu_{t(i)} + \varepsilon_i,
+\label{eq:main}
+\end{equation}
+where $X_i$ is the vector of pre-event covariates and $\lambda$ and $\mu$ are season and team fixed effects. I report $\beta$ for the strict sample (lost vs.\ teammate recovery) and the broad sample (lost vs.\ all retained fumbles), with and without fixed effects, and with player fixed effects, which identify $\beta$ from players who experienced both outcomes.
+
+The preferred specification includes the pre-window share $S^-_i$ in $X_i$. This is the lagged-outcome variant of DiD: it compares runners who started from the same share rather than assuming that any baseline gap would have persisted one-for-one. When treatment is as good as randomly assigned, the canonical DiD and the lagged-outcome estimator are both consistent, the latter is more precise when the outcome is only partly persistent \citep{mckenzie2012beyond}, and the two bracket the effect when one is unsure which assumption holds \citep{angrist2009mostly}. I therefore report the canonical DiD, the covariate-adjusted DiD with and without the baseline share, and, for completeness, a post-period-only comparison.
+
+\subsection{Event study}
+
+The event study extends equation~\eqref{eq:did} from two windows to four: carries 6--10 before the fumble ($w=-2$), carries 1--5 before ($w=-1$), carries 1--5 after ($w=+1$), and carries 6--10 after ($w=+2$), the last two on later possessions:
+\begin{equation}
+S_{iw} = \alpha_i + \sum_{w} \delta_w + \sum_{w \neq -1} \beta_w\,(\mathrm{Lost}_i \times \mathbf{1}[\text{window}=w]) + \varepsilon_{iw}.
+\label{eq:es}
+\end{equation}
+The window just before the fumble is the omitted reference. The \emph{lead} coefficient $\beta_{-2}$ is a pre-trend test: if treated and control runners were on parallel paths before the fumble it should be zero. The \emph{lag} coefficients $\beta_{+1}$ and $\beta_{+2}$ trace the effect over time, and $\beta_{+1}$ reproduces the DiD estimate. Not every game has ten team carries on each side of the fumble, so I estimate equation~\eqref{eq:es} both on all available events (each coefficient is identified by the events that contain that window and the reference window) and on the balanced panel of events with all four windows. Because every event is aligned in its own event time and compared only with other events at the same relative window, the design is a stacked comparison of clean treated and control units; it does not rely on a two-way fixed effects panel with staggered treatment timing and so avoids the biases that arise in that setting \citep{roth2023trending}.
+
+\subsection{Identification}
+
+A DiD identifies a causal effect under parallel trends: absent the defensive recovery, the treated runners' carry share would have evolved as the control runners' did. In most applications this is an untestable assumption about groups that chose or were selected into treatment. Here it has a stronger foundation, because which team recovers a loose ball is close to random. Formally, the identifying assumption is that, conditional on the fumble and on $X_i$, the recovery outcome is independent of the potential post-fumble workload. Two pieces of evidence support it. First, Appendix Table~\ref{tab:balance} shows that lost and teammate-recovered fumbles are balanced on pre-event characteristics: all standardized differences are below 0.16 in absolute value, and most are below 0.10. Second, I attempt to predict the recovery outcome from all pre-event covariates using a penalized logistic regression and a shallow gradient-boosted classifier, with cross-validation that holds out all events of a given player. The out-of-sample AUC is 0.51 and 0.47 in the broad sample and 0.48 and 0.50 in the strict sample: recovery is as unpredictable as a coin flip.
+
+Four threats remain. The first is a pre-trend. Random assignment does not guarantee balance in a finite sample, and the lost group's share happened to rise in the carries before the fumble while the control group's did not (the event-study lead is $-7.3$ points, $p=0.12$; the simple two-window version of the same comparison gives $7.8$, $p=0.08$). Part of the post-fumble decline in the treated group could therefore be mean reversion. This is the reason the preferred specification conditions on the baseline share, and Section~\ref{sec:robust} reports estimates that also condition on the earlier window and that measure the change from the earlier window. The second threat is selection through the post-window: requiring five later-possession carries drops late events, potentially differently by recovery outcome. Inclusion rates are similar across groups, and shorter windows that admit more events give similar estimates. The third threat is injury: a violent hit that dislodges the ball could also injure the runner. Injuries are not directly observable in play-by-play data, but the recovery outcome should not be correlated with injury conditional on the hit, and the next-game outcomes show no differential absence. The fourth is that lost and retained fumbles could be different kinds of fumble, for example violent strips versus harmless bobbles. Section~\ref{sec:robust} shows that observable fumble characteristics are balanced across recovery outcomes, do not predict the recovery, and do not change the estimate when controlled for.
+
+\subsection{Inference}
+
+Players appear in the sample repeatedly (257 players contribute 681 main-sample events), so standard errors are clustered by player with a finite-sample correction, and confidence intervals and $p$-values use a $t$ distribution with $G-1$ degrees of freedom, where $G$ is the number of clusters \citep{cameron2008bootstrap, abadie2023clustering}. Descriptive means use a player-level cluster bootstrap. Because a single primary estimate is pre-specified and the robustness, persistence, and heterogeneity results are presented as a full set rather than a selection, I do not adjust the primary $p$-value for multiple comparisons, but I interpret the heterogeneity results as exploratory.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Descriptive evidence}
+
+Figure~\ref{fig:before_after} and Table~\ref{tab:desc} summarize the raw patterns. Before the fumble, the eventual fumbler carried the ball on about 60 percent of his team's running-back carries in both groups. After a lost fumble his share falls to 47 percent, a decline of 13.2 points, and he receives none of his team's next five carries 24.5 percent of the time. After a teammate recovery his share is essentially unchanged ($-1.7$ points). Self-recoveries fall in between ($-8.0$), and out-of-bounds fumbles show no change ($-0.5$). The decline after a lost fumble persists over the rest of the game ($-12.7$ points).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.92\textwidth]{fig_before_after.png}
+\caption{Fumbler's share of team running-back carries before and after the fumble (left) and change in share by recovery category (right). Main sample, 2010--2025. Bars show player-cluster bootstrap 95\% confidence intervals.}
+\label{fig:before_after}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Carry share before and after the fumble, by recovery outcome (main sample)}
+\label{tab:desc}
+\begin{threeparttable}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Recovery & Events & Players & Share before & Share after & Change (pp) & No carry in next 5 & Rest of game (pp) \\
+\midrule
+Lost          & 425 & 206 & 0.606 & 0.474 & $-13.2$ & 0.245 & $-12.7$ \\
+Teammate      & 119 &  85 & 0.566 & 0.550 & $-1.7$  & 0.210 & $-2.6$ \\
+Self          &  93 &  76 & 0.606 & 0.527 & $-8.0$  & 0.129 & $-8.4$ \\
+Out of bounds &  44 &  39 & 0.577 & 0.573 & $-0.5$  & 0.182 & $-3.0$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item ``Share before'' is the fumbler's share of his team's previous five RB carries; ``share after'' is his share of the next five team RB carries beginning on a later possession. ``No carry in next 5'' is the fraction of events in which the fumbler received none of those five carries.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Is the bounce as good as random?}
+
+Appendix Table~\ref{tab:balance} reports pre-event means for the strict sample. Lost and teammate-recovered fumbles occur at similar points in the game, at similar scores and field positions, and are committed by runners with similar career workloads, career fumble rates, career efficiency, draft pedigree, and experience. The largest standardized difference is in season-to-date carries (0.15); the pre-window share differs by 0.12 standard deviations. Neither the logistic nor the boosted classifier can predict the recovery out of sample (Table~\ref{tab:auc}).
+
+
+\begin{table}[htbp]\centering\small
+\caption{Out-of-sample predictability of the recovery outcome}
+\label{tab:auc}
+\begin{tabular}{lrr}
+\toprule
+Sample & AUC, logistic & AUC, gradient boosting \\
+\midrule
+Broad (lost vs.\ all retained)   & 0.511 & 0.467 \\
+Strict (lost vs.\ teammate)      & 0.480 & 0.495 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Difference-in-differences estimates}
+
+Table~\ref{tab:main} reports the DiD estimates of $\beta$ from equations~\eqref{eq:did} and~\eqref{eq:main}. The ``unadjusted'' rows are the canonical two-by-two DiD; the remaining rows add covariates and fixed effects. In the broad sample, the DiD is $-9.4$ points; adding covariates and season and team fixed effects leaves it at $-9.3$ (SE 2.5). In the strict sample the canonical DiD is $-11.5$ (the bottom-right cell of Table~\ref{tab:design}) and the estimate is $-12.1$ with covariates and fixed effects (SE 3.4; 95\% CI $[-18.7,-5.5]$). Relative to a pre-window share of roughly 57--60 percent, the strict estimate corresponds to about one lost carry in every five, or a 20 percent reduction in the runner's workload attributable to the bounce rather than to the fumble. Player fixed effects, which use only within-player variation, give $-6.9$ (broad, $p=0.07$) and $-11.5$ (strict, $p=0.04$); the point estimates are similar to the pooled ones and the loss of precision reflects the smaller number of players with both outcomes.
+
+\begin{table}[htbp]\centering\small
+\caption{Difference-in-differences estimates: effect of losing the fumble on the change in carry share (percentage points)}
+\label{tab:main}
+\begin{threeparttable}
+\begin{tabular}{lrrrrrr}
+\toprule
+Specification & $N$ & Players & Estimate & SE & 95\% CI & $p$ \\
+\midrule
+\multicolumn{7}{l}{\emph{Broad sample: lost vs.\ all retained fumbles}} \\
+Canonical DiD (unadjusted)          & 681 & 257 & $-9.43$  & 2.48 & $[-14.3, -4.5]$ & $<0.001$ \\
+Covariates                          & 639 & 235 & $-9.12$  & 2.38 & $[-13.8, -4.4]$ & $<0.001$ \\
+Covariates + season and team FE     & 639 & 235 & $-9.28$  & 2.50 & $[-14.2, -4.3]$ & $<0.001$ \\
+\quad + player FE                   & 639 & 235 & $-6.88$  & 3.74 & $[-14.3, 0.5]$  & 0.067 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Strict sample: lost vs.\ teammate recovery}} \\
+Canonical DiD (unadjusted)          & 544 & 230 & $-11.50$ & 3.48 & $[-18.3, -4.6]$ & 0.001 \\
+Covariates                          & 507 & 207 & $-10.85$ & 3.22 & $[-17.2, -4.5]$ & 0.001 \\
+Covariates + season and team FE     & 507 & 207 & $-12.10$ & 3.35 & $[-18.7, -5.5]$ & $<0.001$ \\
+\quad + player FE                   & 507 & 207 & $-11.50$ & 5.56 & $[-22.5, -0.5]$ & 0.040 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Outcome: fumbler's share of the next five later-possession team RB carries minus his share of the previous five, in percentage points. Covariates: pre-window share, score differential, minutes remaining, down, distance, field position, forced-fumble indicator, prior same-game yards per carry, prior team RB carries, career fumble rate, experience. Standard errors clustered by player; intervals use $t_{G-1}$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Event study}
+
+Figure~\ref{fig:es} plots the event study. The left panel shows the raw carry share of treated and control runners in each window; the right panel shows the estimated $\beta_w$ from equation~\eqref{eq:es} with 95 percent confidence intervals. The two groups diverge sharply at the fumble. Relative to the window just before the fumble, the lost-minus-teammate gap is $-11.5$ points in the first five carries afterward (CI $[-19.8,-3.2]$, $p=0.007$) and $-10.0$ points in carries six through ten (CI $[-18.5,-1.5]$, $p=0.02$), so the penalty appears immediately and does not fade within the game (Table~\ref{tab:es}).
+
+The lead coefficient is not zero: in carries six through ten before the fumble the gap is $-7.3$ points relative to the reference window (CI $[-16.5, 2.0]$, $p=0.12$). It is not statistically distinguishable from zero, but it is not small, and it reflects the fact visible in the left panel that the treated runners' share had risen going into the fumble while the control runners' had drifted down. Because the bounce is unpredictable, this run-up can only be chance imbalance, but it means that some of the post-fumble drop in the treated group is reversion from an unusually high starting point. On the balanced panel of 142 events with all four windows, the three coefficients have the same signs ($-5.4$, $-5.1$, $-9.5$) but none is individually significant; that sample is a quarter the size of the main one. Section~\ref{sec:robust} quantifies how much of the main estimate survives when the earlier window is taken into account.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{fig_event_study.png}
+\caption{Event study, strict sample. Left: mean carry share of the fumbler in each five-carry window, by recovery outcome (all events with that window observed). Right: Lost $\times$ window coefficients from equation~\eqref{eq:es} with event fixed effects, relative to the five carries before the fumble; player-clustered 95\% confidence intervals.}
+\label{fig:es}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Event-study coefficients (Lost $\times$ window, percentage points; reference = carries 1--5 before)}
+\label{tab:es}
+\begin{tabular}{lrrrrr}
+\toprule
+Window & Events & Estimate & SE & 95\% CI & $p$ \\
+\midrule
+\multicolumn{6}{l}{\emph{All available events (544 events, 230 players)}} \\
+Carries 6--10 before (lead)   & 277 & $-7.27$  & 4.68 & $[-16.5, 2.0]$  & 0.122 \\
+Carries 1--5 after            & 544 & $-11.50$ & 4.22 & $[-19.8, -3.2]$ & 0.007 \\
+Carries 6--10 after           & 335 & $-9.99$  & 4.30 & $[-18.5, -1.5]$ & 0.021 \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Balanced panel (142 events, 101 players)}} \\
+Carries 6--10 before (lead)   & 142 & $-5.42$  & 6.91 & $[-19.1, 8.3]$  & 0.435 \\
+Carries 1--5 after            & 142 & $-5.09$  & 6.97 & $[-18.9, 8.7]$  & 0.466 \\
+Carries 6--10 after           & 142 & $-9.49$  & 7.36 & $[-24.1, 5.1]$  & 0.200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Which retained fumbles are the right control group?}
+
+Table~\ref{tab:bycat} compares lost fumbles with each retained category separately. The lost--teammate gap ($-12.1$) and the lost--out-of-bounds gap ($-11.7$) are similar, whereas the lost--self gap is smaller and imprecise ($-5.2$, $p=0.18$) because self-recovered fumbles are themselves followed by a sizable reduction in workload ($-8.5$ points). That reduction should not be over-read. Runners who recovered their own fumble started from a higher share than those whose teammate recovered (60.6 vs.\ 56.6 percent), and a direct comparison of self- with teammate-recoveries is far from significant ($-6.3$ points unadjusted, $p=0.21$; $-3.0$ with covariates and fixed effects, $p=0.54$). Self-recoveries are also a different kind of play: they are more often unforced (8.6 vs.\ 5.0 percent) and more often occur behind the line of scrimmage (31 vs.\ 19 percent). Self-recoveries thus sit between the other two groups and cannot be statistically distinguished from either, which is why the strict lost-versus-teammate comparison is used as the main control group throughout.
+
+\begin{table}[htbp]\centering\small
+\caption{Lost fumbles compared with each retained-recovery category}
+\label{tab:bycat}
+\begin{tabular}{lrrrrrr}
+\toprule
+Comparison & $N$ & Estimate & SE & 95\% CI & $p$ & Retained-group change \\
+\midrule
+Lost vs.\ Teammate       & 507 & $-12.10$ & 3.35 & $[-18.7, -5.5]$  & $<0.001$ & $-2.8$ \\
+Lost vs.\ Out of bounds  & 444 & $-11.73$ & 5.36 & $[-22.3, -1.2]$  & 0.030 & $-0.5$ \\
+Lost vs.\ Self           & 490 & $-5.17$  & 3.82 & $[-12.7, 2.4]$   & 0.177 & $-8.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Persistence}
+
+Table~\ref{tab:persist} traces the response over longer horizons. The differential is still present in carries six through ten after the possession ($-9.3$ broad; $-7.2$ strict, $p=0.09$) and over the rest of the game ($-8.4$ and $-10.5$). Offensive snap counts confirm that the within-game response involves time on the field, not just the distribution of carries: relative to the previous game, the fumbler's offensive snap share in the fumble game falls by 4.9 points more when the fumble is lost ($p=0.03$ in the broad sample; a similar point estimate with $p=0.14$ in the strict sample). By the next game, however, there is nothing left. The lost-minus-retained difference in next-game carry share is $-1.2$ points (broad) and $+1.2$ (strict), the difference in next-game snap share is $-1.1$ and $+3.2$, and the probability of logging any offensive snap in the next game is, if anything, slightly higher after a lost fumble. Whatever the coach does in the moment, it is undone within a week.
+
+\begin{table}[htbp]\centering\small
+\caption{Persistence of the workload response (lost minus retained, percentage points)}
+\label{tab:persist}
+\begin{threeparttable}
+\begin{tabular}{lrrrrr}
+\toprule
+Outcome & $N$ & Estimate & SE & 95\% CI & $p$ \\
+\midrule
+\multicolumn{6}{l}{\emph{Broad sample}} \\
+Carries 6--10 after the possession                     & 396 & $-9.34$ & 3.10 & $[-15.5, -3.2]$ & 0.003 \\
+Rest of game                                           & 639 & $-8.36$ & 2.12 & $[-12.5, -4.2]$ & $<0.001$ \\
+Next-game carry share (vs.\ previous game)             & 555 & $-1.22$ & 2.64 & $[-6.4, 4.0]$   & 0.644 \\
+Fumble-game offensive snap share (vs.\ previous game)  & 427 & $-4.87$ & 2.23 & $[-9.3, -0.5]$  & 0.030 \\
+Next-game offensive snap share (vs.\ previous game)    & 427 & $-1.14$ & 3.35 & $[-7.7, 5.5]$   & 0.734 \\
+Played next game (any offensive snap)                  & 427 & $2.39$  & 3.45 & $[-4.4, 9.2]$   & 0.490 \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Strict sample}} \\
+Carries 6--10 after the possession                     & 308 & $-7.23$ & 4.18 & $[-15.5, 1.0]$  & 0.086 \\
+Rest of game                                           & 507 & $-10.52$ & 2.85 & $[-16.1, -4.9]$ & $<0.001$ \\
+Next-game carry share (vs.\ previous game)             & 447 & $1.20$  & 3.64 & $[-6.0, 8.4]$   & 0.741 \\
+Fumble-game offensive snap share (vs.\ previous game)  & 339 & $-4.92$ & 3.30 & $[-11.4, 1.6]$  & 0.138 \\
+Next-game offensive snap share (vs.\ previous game)    & 339 & $3.15$  & 4.53 & $[-5.8, 12.1]$  & 0.487 \\
+Played next game (any offensive snap)                  & 339 & $5.01$  & 5.25 & $[-5.4, 15.4]$  & 0.342 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Snap-count outcomes use Pro-Football-Reference offensive snap percentages, available from 2013. All regressions include the covariates and fixed effects of Table~\ref{tab:main}; next-game carry-share regressions also control for the previous-game share.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Is the recovery outcome informative?}
+
+Table~\ref{tab:info} tests H3 and H4. Over the runner's next 150 eligible carries, the fumble rate is 0.86 fumbles per 100 carries among runners whose fumble was retained and is not different among those whose fumble was lost (coefficient $-0.03$, CI $[-0.13, 0.06]$ in the broad sample; $+0.07$, CI $[-0.05, 0.19]$ in the strict sample). For comparison, the runner's pre-existing career fumble rate carries a positive coefficient ($0.05$ per unit, $p=0.13$): the fumble history that the coach could have used is at least weakly informative, while the bounce is not. Nor is there evidence that a lost fumble rattles the runner. On his later-possession carries in the same game, runners who lost the ball average $-0.01$ EPA per carry relative to those who did not (CI $[-0.07, 0.06]$), $-0.3$ yards per carry ($p=0.21$), and a $3.3$-point lower success rate ($p=0.10$); in the next game, EPA per carry and yards per carry are indistinguishable. The point estimates for same-game efficiency are slightly negative, and I cannot rule out a small ``rattled'' effect, but they are far too small to justify removing a back who was carrying 60 percent of the load.
+
+\begin{table}[htbp]\centering\small
+\caption{Does the recovery outcome predict future fumbling or subsequent performance?}
+\label{tab:info}
+\begin{threeparttable}
+\begin{tabular}{lrrrrr}
+\toprule
+Outcome & $N$ & Estimate & SE & 95\% CI & $p$ \\
+\midrule
+Future fumble rate, next 150 carries (per 100), coefficient on Lost & 1,125 & $-0.034$ & 0.048 & $[-0.13, 0.06]$ & 0.479 \\
+\quad strict sample                                                 &   904 & $0.071$  & 0.060 & $[-0.05, 0.19]$ & 0.238 \\
+\quad coefficient on career fumble rate, for comparison            & 1,125 & $0.045$  & 0.030 & $[-0.01, 0.10]$ & 0.126 \\
+\addlinespace
+Same game, later possessions ($\geq 3$ carries): EPA per carry     & 505 & $-0.008$ & 0.033 & $[-0.07, 0.06]$ & 0.802 \\
+\quad yards per carry                                               & 505 & $-0.293$ & 0.235 & $[-0.76, 0.17]$ & 0.214 \\
+\quad success rate (pp)                                             & 505 & $-3.25$  & 1.98  & $[-7.2, 0.7]$   & 0.102 \\
+Next game ($\geq 5$ carries): EPA per carry                         & 461 & $-0.019$ & 0.024 & $[-0.07, 0.03]$ & 0.440 \\
+\quad yards per carry                                               & 461 & $0.069$  & 0.190 & $[-0.31, 0.44]$ & 0.716 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Future-fumble regressions include all events with at least 50 subsequent carries and control for career fumble rate, experience, and season. Performance regressions include the main covariates and fixed effects and, for EPA and success, the runner's pre-fumble value in the same game.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Who gets punished for bad luck?}
+
+Figure~\ref{fig:subgroups} and Appendix Table~\ref{tab:het} examine heterogeneity in the strict sample. Every interaction with a status measure points in the direction predicted by H5: the penalty is 7.6 points smaller for players drafted in the first two rounds, 9.0 points smaller for backs who already had at least three of the previous five carries, and 5.5 points smaller for players with three or more seasons of experience. Subgroup estimates make the contrast concrete. Among later-round and undrafted backs the lost-minus-retained gap is $-13.7$ points ($p=0.003$); among first- and second-round picks it is $-6.6$ ($p=0.18$). Among non-workhorses it is $-16.0$; among workhorses $-8.1$. Among players in their first three seasons it is $-14.0$; among veterans $-8.8$. None of the interaction terms is individually significant at conventional levels (the sample of roughly 500 events yields interaction standard errors of 7--9 points), so these results are suggestive rather than conclusive, but their consistency is notable and echoes the sunk-cost pattern documented by \citet{staw1995sunk}. The penalty is also larger, though again not significantly so, for backs with an above-median career fumble rate ($-12.8$ vs.\ $-7.3$), consistent with a coach whose prior about a fumble-prone back is confirmed by a bad bounce.
+
+Two further tests probe the outcome-dependence of the response. First, the interaction with the third quarter is $-15.0$ ($p=0.04$), as discussed above. Second, among lost fumbles only, whether the opponent then scored a touchdown before the fumbling team's next offensive play, a second layer of luck that the runner cannot influence at all, has no additional effect on his subsequent workload ($-2.2$, CI $[-9.0, 4.5]$). The coach appears to respond to the loss of possession itself rather than to its point consequences; neither whether the game was close before the snap nor whether the team was trailing significantly moderates the response.
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\textwidth]{fig_subgroups.png}
+\caption{Lost-minus-teammate-recovery differences in the change in carry share by subgroup, strict sample, with covariates. Player-clustered 95\% intervals.}
+\label{fig:subgroups}
+\end{figure}
+
+\subsection{Extension: interception-worthy throws}
+
+The fumble design has a natural analog for quarterbacks. FTN's charters flag throws that were \emph{interception-worthy}; a defender catches some of these and drops or breaks up the rest. Within interception-worthy throws, whether the defender holds on is a second quasi-random outcome. Conversely, some interceptions occur on throws that charters did not consider interception-worthy, for example passes tipped at the line or off a receiver's hands: bad outcomes without a bad decision. For each team-game in 2022--2025 I take the first interception-worthy throw or interception in the first three quarters (594 intercepted interception-worthy throws, 584 interception-worthy throws that were not intercepted, and 98 interceptions that were not interception-worthy) and measure three responses: the change in the team's pass rate over expected on its next ten plays beginning on a later possession relative to its previous ten plays; the change in the quarterback's mean air yards on his next ten attempts relative to his previous ten; and the quarterback's share of his team's remaining dropbacks. Regressions control for the game state, the air yards of the event throw, and season and team fixed effects, with standard errors clustered by quarterback.
+
+Table~\ref{tab:int} and Figure~\ref{fig:int} report the results. Among interception-worthy throws, an interception is followed by a 2.0-point larger drop in pass rate over expected ($p=0.04$) and a 2.5-point smaller share of remaining dropbacks for the quarterback ($p=0.02$, against a baseline of 91 percent), with no change in how far the quarterback throws. Among interceptions, whether the throw was interception-worthy makes no difference to any of the three responses. Offenses react to the interception rather than to the quality of the throw. The quarterback responses are much smaller than the running-back responses, which is unsurprising given how rarely starting quarterbacks are replaced mid-game, but the structure of the response is the same.
+
+\begin{table}[htbp]\centering\small
+\caption{Offensive responses to interception-worthy throws and interceptions, 2022--2025}
+\label{tab:int}
+\begin{threeparttable}
+\begin{tabular}{lrrrrr}
+\toprule
+Comparison and outcome & $N$ & Estimate & SE & 95\% CI & $p$ \\
+\midrule
+\multicolumn{6}{l}{\emph{Interception-worthy throws: intercepted vs.\ not intercepted}} \\
+$\Delta$ pass rate over expected (pp)               & 1,018 & $-1.96$ & 0.92 & $[-3.8, -0.1]$ & 0.035 \\
+$\Delta$ quarterback air yards                      &   986 & $-0.20$ & 0.25 & $[-0.7, 0.3]$  & 0.440 \\
+Same quarterback on next dropback (pp)              & 1,126 & $-0.95$ & 0.61 & $[-2.2, 0.3]$  & 0.126 \\
+Quarterback's share of remaining dropbacks (pp)     & 1,155 & $-2.49$ & 1.06 & $[-4.6, -0.4]$ & 0.020 \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Interceptions: interception-worthy vs.\ not interception-worthy}} \\
+$\Delta$ pass rate over expected (pp)               & 614 & $-1.30$ & 1.63 & $[-4.5, 1.9]$ & 0.429 \\
+$\Delta$ quarterback air yards                      & 599 & $-0.28$ & 0.40 & $[-1.1, 0.5]$ & 0.487 \\
+Same quarterback on next dropback (pp)              & 668 & $0.63$  & 1.45 & $[-2.2, 3.5]$ & 0.664 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item In the second panel the coefficient is on the interception-worthy indicator. Standard errors clustered by quarterback.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.58\textwidth]{fig_interceptions.png}
+\caption{Change in the offense's pass rate over expected (next ten plays minus previous ten) after interception-worthy throws that were and were not intercepted and after interceptions on throws that were not interception-worthy. Quarterback-cluster bootstrap 95\% intervals.}
+\label{fig:int}
+\end{figure}
+
+% =====================================================================
+\section{Robustness Checks}
+\label{sec:robust}
+
+\subsection{Alternative estimators and the pre-trend}
+
+Table~\ref{tab:did} places the DiD next to its neighbouring estimators in the strict sample. Ignoring the baseline entirely and comparing post-fumble shares gives $-7.5$ points ($p=0.03$); the canonical DiD gives $-11.5$; the lagged-outcome estimator, which lets the data determine how much of the baseline gap carries over (the estimated persistence is 0.64), gives $-10.0$; and the covariate-adjusted DiD gives $-11.3$ without and $-12.1$ with the baseline share. All five are negative and significant at the five percent level, and the range of roughly 7 to 12 points is a fair summary of the uncertainty about the size of the effect.
+
+The pre-trend documented in the event study is the main qualification. If the change is measured from the earlier window (carries 6--10 before the fumble) rather than from the window just before it, on the 277 events where that window exists, the DiD falls to $-4.1$ points and is not significant ($p=0.30$). That estimate treats the treated group's pre-fumble run-up as if it would never have reverted, which is as extreme as assuming it would have persisted in full. The intermediate approach conditions on both pre-fumble windows: in the broad sample with the longer history, adding the earlier-window share and the runner's prior same-game carries reduces the estimate from $-8.9$ to $-7.0$ ($p=0.04$; Appendix Table~\ref{tab:robust}). Part, but not most, of the DiD reflects mean reversion from an unusually high pre-window share.
+
+\begin{table}[htbp]\centering\small
+\caption{Difference-in-differences and neighbouring estimators (strict sample, percentage points)}
+\label{tab:did}
+\begin{tabular}{lrrrrr}
+\toprule
+Estimator & Events & Estimate & SE & 95\% CI & $p$ \\
+\midrule
+Post-period only                                         & 544 & $-7.52$  & 3.52 & $[-14.5, -0.6]$ & 0.034 \\
+Canonical $2\times2$ DiD (equation~\ref{eq:did})         & 544 & $-11.50$ & 3.48 & $[-18.3, -4.6]$ & 0.001 \\
+DiD + covariates + season and team FE, no baseline share & 507 & $-11.25$ & 3.73 & $[-18.6, -3.9]$ & 0.003 \\
+DiD + covariates + FE + baseline share (preferred)       & 507 & $-12.10$ & 3.35 & $[-18.7, -5.5]$ & $<0.001$ \\
+Lagged outcome: post share on Lost and pre share         & 544 & $-10.05$ & 3.08 & $[-16.1, -4.0]$ & 0.001 \\
+DiD measured from carries 6--10 before                   & 277 & $-4.08$  & 3.94 & $[-11.9, 3.7]$  & 0.302 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Alternative windows, samples, and inference}
+
+Figure~\ref{fig:forest} (and Appendix Table~\ref{tab:robust}) displays the main estimate across alternative specifications. Using three- or ten-carry post-windows gives $-9.9$ and $-8.9$; counting the immediately following five carries regardless of possession gives $-8.2$, only slightly smaller than the later-possession version, which indicates that the mechanical drive-continuation issue is not driving the result. Splitting the sample into 2010--2017 and 2018--2025 gives nearly identical estimates ($-9.6$ and $-9.7$), so the pattern has not faded during the analytics era. Clustering by game instead of by player leaves the standard error essentially unchanged. Controlling for the runner's own history of recovering his prior fumbles, among runners with at least one prior fumble, gives $-8.3$. Adding the opponent's points scored before the fumbling team's next offensive play, a potential mediator, does not change the estimate ($-9.2$).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\textwidth]{fig_forest.png}
+\caption{Main and robustness estimates of the lost-minus-retained difference in the change in carry share. Player-clustered 95\% confidence intervals; red markers denote the strict sample.}
+\label{fig:forest}
+\end{figure}
+
+
+\subsection{Timing within the game}
+
+The most striking pattern in the robustness checks is by quarter. Fumbles in the first two quarters are followed by a small and statistically insignificant differential ($-3.7$ points), whereas third-quarter fumbles are followed by a large one ($-13.0$; the interaction of Lost with a third-quarter indicator in the strict sample is $-15.0$, $p=0.04$). Figure~\ref{fig:quarter} shows the raw changes by quarter and recovery. After a lost fumble the runner's share falls by 12--14 points in every quarter; after a teammate recovery it falls in the first quarter (a small cell of 16 events), is roughly flat in the second, and \emph{rises} in the third. A natural interpretation is that a first-half benching is temporary---the runner returns after halftime, which falls inside the post-window for many first- and second-quarter events---whereas a third-quarter benching lasts the rest of the game. The fourth-quarter estimate, though based on only 68 events, points in the same direction.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.6\textwidth]{fig_by_quarter.png}
+\caption{Change in the fumbler's carry share by quarter of the fumble and recovery outcome, strict sample. Player-cluster bootstrap 95\% intervals. Cell sizes: Q1 16/55, Q2 56/204, Q3 47/166 (teammate/lost).}
+\label{fig:quarter}
+\end{figure}
+
+\subsection{Is a lost fumble a different kind of fumble?}
+
+A natural objection is that lost fumbles might be violent strips and retained fumbles harmless bobbles, in which case coaches would be responding to the severity of the fumble rather than to the bounce. To examine this I parse each play description for the yards gained before the ball came loose and the number of defenders credited on the tackle, and add the formation and run direction. Table~\ref{tab:type} shows that lost and teammate-recovered fumbles are nearly identical on every one of these dimensions (all standardized differences below 0.1); jointly the fumble characteristics do not predict the recovery ($p=0.94$), and out-of-sample they predict it no better than chance (AUC 0.45 and 0.51). Adding them as controls leaves the estimate unchanged ($-12.2$), and the effect is present among forced fumbles only ($-13.8$), among fumbles at or near the line of scrimmage ($-10.2$) and downfield ($-14.8$, $p=0.08$), and with one or fewer ($-11.0$) and two or more defenders on the tackle ($-29.1$, on only 86 events). The ``harmless drop'' is real, but it lives mostly in the self-recovery category, which the strict comparison excludes.
+
+\begin{table}[htbp]\centering\small
+\caption{Fumble characteristics by recovery outcome, and the main estimate by fumble type}
+\label{tab:type}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+\multicolumn{5}{l}{\emph{Panel A: share of fumbles (main sample)}} \\
+ & Lost & Teammate & Self & Std.\ diff.\ (Lost $-$ Teammate) \\
+\midrule
+Unforced (no defender credited)     & 0.042 & 0.050 & 0.086 & $-0.04$ \\
+Two or more defenders on the tackle & 0.167 & 0.176 & 0.151 & $-0.03$ \\
+Ball out behind the line            & 0.181 & 0.193 & 0.312 & $-0.03$ \\
+Ball out 5+ yards downfield         & 0.313 & 0.319 & 0.194 & $-0.01$ \\
+Run up the middle                   & 0.299 & 0.336 & 0.290 & $-0.08$ \\
+Shotgun                             & 0.355 & 0.311 & 0.398 & $0.09$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel B: effect of Lost (strict sample, preferred specification)}} \\
+ & $N$ & Estimate & SE & $p$ \\
+\midrule
+All events                              & 507 & $-12.10$ & 3.35  & $<0.001$ \\
+\quad + fumble-type controls            & 507 & $-12.17$ & 3.37  & $<0.001$ \\
+Forced fumbles only                     & 485 & $-13.80$ & 3.41  & $<0.001$ \\
+Ball out before gaining 5 yards         & 349 & $-10.16$ & 3.77  & 0.008 \\
+Ball out 5+ yards downfield             & 158 & $-14.82$ & 8.33  & 0.078 \\
+0--1 defenders on the tackle            & 421 & $-10.98$ & 3.71  & 0.003 \\
+2+ defenders on the tackle              &  86 & $-29.10$ & 10.43 & 0.007 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Yards gained and the number of defenders on the tackle are parsed from the official play description. Fumble-type controls: yards gained, behind-the-line and downfield indicators, number of tacklers, run location and gap, and shotgun.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Interpretation}
+
+The evidence lines up with the signature of outcome bias set out in Section~\ref{sec:framework}. Holding the mistake fixed, the runner is used substantially less when the bounce goes against his team (H1). The recovery outcome carries no information about the runner's future ball security (H3) and does not predict worse play on his subsequent carries (H4), so a coach who cuts the runner's workload after a lost fumble but not after a teammate's recovery is reacting to noise. The response is confined to the game in which it happens (H2), is strongest when a benching can last the rest of the game, and falls more heavily on players without the protection of draft capital, experience, or an established workload (H5). The interception extension suggests that the same logic governs the offense's response to quarterbacks (H6).
+
+How large is the effect? A 12-point reduction in carry share is one carry in five, or, against the average post-window share of a retained-fumble runner, a 22 percent cut in workload for the rest of the game. A lost fumble reduces a team's win probability by about 11 points on average in this sample, so the stakes are real; the question is whether removing the runner does anything to recover them. The efficiency results suggest not. The benched runner would have been about as productive on his next carries as the runner whose fumble was recovered, so the replacement carries go to a back who is, on average, no better and often worse, which is why coaches restore the original allocation by the following week.
+
+\subsection{Alternative explanations}
+
+\emph{Game script.} A turnover changes the score and the number of possessions. The carry-share outcome nets out changes in the team's overall run/pass balance, the post-window begins on a later possession for both groups, and conditioning on the opponent's points after the turnover leaves the estimate unchanged. Game script cannot explain why one back's share of his own team's carries falls.
+
+\emph{Mean reversion.} The lost group's share had risen in the carries before the fumble, which is the pre-trend visible in the event study. Controlling for the earlier window reduces the estimate by about two points and leaves it significant; measuring the change from the earlier window instead reduces it to about four points and it is no longer significant. The effect is therefore robust in sign but its magnitude depends on how much of the run-up one assumes would have reverted anyway.
+
+\emph{Injury.} A hit that dislodges the ball can injure the runner, and an injured runner carries less. Injuries are not observable in play-by-play data. However, the recovery outcome is unrelated to whether the fumble was forced and to every other observable feature of the play, so injuries would have to be correlated with the bounce itself to bias the estimate; and the next-game snap and participation results show no differential absence.
+
+\emph{Deterrence and team incentives.} A coach might bench a runner after a lost fumble not because he has updated his beliefs but to signal to the team that turnovers are unacceptable. This is a coherent rationale, but it does not require conditioning on the bounce: a coach who wants to deter fumbling can bench after every fumble, and doing so would deliver the same incentive at lower cost, since the sanction would then be tied to the controllable act. Conditioning the sanction on luck weakens the incentive it is meant to create.
+
+\emph{Salience and emotion.} The most plausible mechanism is simply that a lost fumble is a vivid, costly, and public event, and that in the minutes after it the coach's evaluation of the runner is anchored on the outcome. This is precisely what outcome bias means. The pattern by quarter, the absence of persistence, and the fact that the response is not graded by how costly the turnover turned out to be (opponent points) are all consistent with an affective, in-the-moment response rather than a calculated one.
+
+\subsection{Relation to prior findings}
+
+The estimates complement rather than duplicate the narrow win/loss literature. \citet{lefgren2015sticking} and \citet{meier2023replication} show that teams revise strategy after uninformative losses; this paper shows that an individual player is held accountable for an uninformative bounce. The magnitude is comparable to the fourth-down over-reaction documented by \citet{roach2024updating}: there, a prior failure lowers the probability of another attempt by about two points on a base near twenty percent; here, a bad bounce lowers a runner's workload by about a fifth. The heterogeneity by draft round connects to \citet{staw1995sunk}, who found that high draft picks are shielded from the consequences of poor performance; here they are also shielded from the consequences of bad luck.
+
+\subsection{Limitations and future work}
+\label{sec:limits}
+
+Several limitations should be kept in mind. First, carry share is a proxy for the coach's decision, not the decision itself. A runner whose share falls may still be on the field as a blocker or receiver; the snap-count results mitigate but do not remove this concern, and they are available only from 2013. Second, the design conditions on the fumble having occurred and on the availability of five later-possession carries; the estimates describe the population of first-fumble events in quarters one to three that satisfy these requirements. Third, although recovery is unpredictable from a rich set of observables, including the fumble characteristics that can be parsed from the play description, unobserved features of the play---where the ball squirts, how many players are nearby---determine both the recovery and, conceivably, the coach's impression of the fumble's severity. Blind video coding of fumble severity before observing the recovery would address this directly and is the most valuable extension. Fourth, the event study shows a pre-trend: runners who lose fumbles had rising workloads beforehand. Parallel trends is justified here by the randomness of the bounce rather than by the pre-period data, and estimates that take the earlier window into account range from about $-4$ to $-7$ points rather than $-12$. Fifth, player-level career histories begin in 2010, so veterans' fumble histories are left-censored. Finally, the heterogeneity analysis is underpowered for interaction terms of the size observed, and the quarter-by-quarter pattern, while striking, was not pre-specified.
+
+Several extensions are feasible with public data. Player-tracking data released through the NFL's Big Data Bowl would allow a direct measure of how many players of each team were near the loose ball, sharpening the as-good-as-random argument. Muffed punts and kickoffs offer a parallel design for returners. Betting lines, which are included in the nflverse schedule data, would permit a test of whether markets, like coaches, over-react to the luck component of turnovers. And the FTN charting data could support a richer quarterback analysis, including subsequent-week starting decisions.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+When a running back puts the ball on the ground, the bounce that follows is a coin flip that says nothing about him. NFL coaches nonetheless treat it as if it did. In a difference-in-differences comparison that holds the fumble fixed, a runner whose team happens to lose the ball is used about a fifth less for the rest of the game than a runner whose teammate happens to fall on it, even though the two runners go on to fumble at the same rate and run with the same efficiency. The reaction is quick, unrelated to how costly the turnover turned out to be, larger for players with less status, and gone by the next game, and an analogous reaction to interceptions appears in play-calling and quarterback usage. The most natural reading of this pattern is outcome bias: experienced professionals with strong incentives, operating in a domain they know intimately, judge a decision by its result. The fumble is a small stage, but the finding speaks to a general question about how organizations evaluate the people who work for them when luck and skill are entangled in the outcomes they observe.
+
+\newpage
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\newpage
+\appendix
+\section{Additional tables}
+\begin{table}[htbp]\centering\small
+\caption{Robustness of the main estimate (broad sample with covariates and fixed effects unless noted)}
+\label{tab:robust}
+\begin{tabular}{lrrrrr}
+\toprule
+Specification & $N$ & Estimate & SE & 95\% CI & $p$ \\
+\midrule
+3-carry post-window                          & 684 & $-9.92$  & 2.71  & $[-15.3, -4.6]$  & $<0.001$ \\
+10-carry post-window                         & 396 & $-8.86$  & 2.75  & $[-14.3, -3.4]$  & 0.001 \\
+Immediate next five carries (any possession) & 639 & $-8.19$  & 2.49  & $[-13.1, -3.3]$  & 0.001 \\
+Quarters 1--2 only                           & 375 & $-3.68$  & 3.51  & $[-10.6, 3.3]$   & 0.296 \\
+Quarter 3 only                               & 264 & $-13.01$ & 3.77  & $[-20.5, -5.6]$  & 0.001 \\
+Quarter 4 (excluded from main sample)        &  68 & $-23.68$ & 16.72 & $[-57.2, 9.8]$   & 0.162 \\
+2010--2017                                   & 366 & $-9.57$  & 3.62  & $[-16.7, -2.4]$  & 0.009 \\
+2018--2025                                   & 273 & $-9.67$  & 3.96  & $[-17.5, -1.8]$  & 0.016 \\
+Game-clustered standard errors               & 639 & $-9.28$  & 2.56  & $[-14.3, -4.3]$  & $<0.001$ \\
+Longer-history subsample, baseline           & 342 & $-8.91$  & 3.75  & $[-16.3, -1.5]$  & 0.019 \\
+\quad + earlier-window share and prior carries & 342 & $-7.02$ & 3.38 & $[-13.7, -0.4]$  & 0.039 \\
+Runners with a prior fumble: + prior own-recovery rate & 500 & $-8.27$ & 2.85 & $[-13.9, -2.6]$ & 0.004 \\
+Diagnostic: + opponent points after turnover & 639 & $-9.23$  & 2.98  & $[-15.1, -3.4]$  & 0.002 \\
+\addlinespace
+Pre-trend, broad: (previous 5 $-$ earlier 5) on Lost  & 354 & $6.29$ & 3.23 & $[-0.1, 12.7]$ & 0.053 \\
+Pre-trend, strict: (previous 5 $-$ earlier 5) on Lost & 277 & $7.80$ & 4.35 & $[-0.8, 16.4]$ & 0.075 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Heterogeneity in the strict sample (interaction terms) and the score-swing test (lost fumbles only)}
+\label{tab:het}
+\begin{tabular}{lrrrrr}
+\toprule
+Term & $N$ & Estimate & SE & 95\% CI & $p$ \\
+\midrule
+Lost $\times$ drafted in rounds 1--2                & 507 & $7.60$  & 7.04  & $[-6.3, 21.5]$   & 0.282 \\
+Lost $\times$ undrafted                             & 507 & $5.63$  & 8.79  & $[-11.7, 23.0]$  & 0.522 \\
+Lost $\times$ workhorse (pre-window share $\geq 0.6$) & 507 & $9.03$ & 7.55 & $[-5.9, 23.9]$   & 0.233 \\
+Lost $\times$ veteran ($\geq 3$ seasons)            & 507 & $5.50$  & 7.83  & $[-9.9, 20.9]$   & 0.483 \\
+Lost $\times$ above-median career fumble rate       & 507 & $-9.40$ & 8.11  & $[-25.4, 6.6]$   & 0.247 \\
+Lost $\times$ above-median career yards per carry   & 507 & $1.59$  & 7.16  & $[-12.5, 15.7]$  & 0.824 \\
+Lost $\times$ third quarter                         & 507 & $-15.01$ & 7.26 & $[-29.3, -0.7]$  & 0.040 \\
+Lost $\times$ close game (pre-snap WP 25--75\%)      & 507 & $8.54$ & 7.46  & $[-6.2, 23.3]$   & 0.254 \\
+Lost $\times$ trailing at the time                  & 507 & $-4.06$ & 7.77  & $[-19.4, 11.3]$  & 0.602 \\
+\addlinespace
+Lost fumbles only: opponent touchdown off the turnover & 401 & $-2.24$ & 3.43 & $[-9.0, 4.5]$ & 0.514 \\
+Lost fumbles only: opponent scored any points          & 401 & $2.34$  & 3.43 & $[-4.4, 9.1]$ & 0.495 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-event balance, strict sample (lost vs.\ teammate recovery)}
+\label{tab:balance}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\toprule
+Variable & Teammate mean & Lost mean & Std.\ difference \\
+\midrule
+Pre-window carry share            & 0.566 & 0.606 & 0.124 \\
+Earlier-window carry share        & 0.588 & 0.562 & $-0.082$ \\
+Share of all prior team carries   & 0.579 & 0.600 & 0.070 \\
+Runner's prior carries in game    & 6.12  & 6.33  & 0.051 \\
+Runner's prior yards per carry    & 4.74  & 4.42  & $-0.098$ \\
+Runner's prior EPA per carry      & $-0.022$ & $-0.012$ & 0.027 \\
+Team RB carries before event      & 10.6  & 10.6  & 0.012 \\
+Score differential                & 1.06  & 0.04  & $-0.110$ \\
+Minutes remaining                 & 33.3  & 33.6  & 0.034 \\
+Quarter                           & 2.26  & 2.26  & 0.001 \\
+Down                              & 1.63  & 1.57  & $-0.085$ \\
+Yards to go                       & 8.13  & 7.89  & $-0.067$ \\
+Yards from opponent goal          & 50.2  & 48.8  & $-0.053$ \\
+Win probability                   & 0.574 & 0.557 & $-0.065$ \\
+Forced fumble                     & 0.950 & 0.958 & 0.038 \\
+Career prior carries              & 466   & 435   & $-0.067$ \\
+Career fumble rate (per 100)      & 0.96  & 0.91  & $-0.047$ \\
+Career yards per carry            & 4.36  & 4.43  & 0.067 \\
+Season-to-date carries            & 71.8  & 82.2  & 0.152 \\
+Experience (seasons)              & 3.53  & 3.30  & $-0.081$ \\
+Drafted in rounds 1--2            & 0.378 & 0.388 & 0.021 \\
+Undrafted                         & 0.176 & 0.198 & 0.054 \\
+Offensive snap share, this game (2013+) & 0.512 & 0.493 & $-0.079$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Standardized difference is (lost mean $-$ teammate mean) divided by the pooled standard deviation.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Reproducibility}
+All results in this paper are produced by the accompanying Jupyter notebook (\texttt{NFL\_Fumble\_Outcome\_Bias\_Analysis.ipynb}), which downloads the public nflverse files, constructs the samples, and writes every table and figure to an output folder. The notebook runs end to end in Google Colab in a few minutes; Section 6b of the notebook contains the difference-in-differences and event-study estimates. Table~\ref{tab:vars} lists the main constructed variables.
+
+\begin{table}[htbp]\centering\small
+\caption{Main constructed variables}
+\label{tab:vars}
+\begin{tabular}{p{4.2cm}p{10.5cm}}
+\toprule
+Variable & Definition \\
+\midrule
+\texttt{lost} & 1 if the defense recovered the fumble \\
+\texttt{recovery} & Lost / Teammate / Self / Out of bounds \\
+\texttt{rush\_yds}, \texttt{n\_tacklers} & Yards gained before the fumble and number of defenders on the tackle, parsed from the play description \\
+\texttt{pre5}, \texttt{earlier5} & Fumbler's share of the team's previous five (and the five before those) eligible RB carries \\
+\texttt{next5}, \texttt{later5} & Share of the next five (and following five) team RB carries beginning on a later possession \\
+\texttt{immediate5} & Share of the next five team RB carries regardless of possession \\
+\texttt{rest\_share} & Share of all later-possession team RB carries in the game \\
+\texttt{delta} & \texttt{next5} $-$ \texttt{pre5} (primary outcome) \\
+\texttt{next\_game\_share}, \texttt{prev\_game\_share} & Share of team RB carries in the next and previous game of the same season (zero if no carry) \\
+\texttt{snap\_prev}, \texttt{snap\_this}, \texttt{snap\_next} & Offensive snap share in the previous, fumble, and next game (PFR, 2013+; zero if the player logged no snap) \\
+\texttt{future\_fumble\_rate} & Fumbles per 100 carries over the next 150 eligible carries after the event game \\
+\texttt{post\_epa}, \texttt{post\_ypc}, \texttt{post\_success} & EPA per carry, yards per carry, and success rate on later-possession carries in the same game \\
+\texttt{career\_fumble\_rate} & Fumbles per 100 eligible carries before the event (since 2010) \\
+\texttt{prior\_recovery\_rate} & Share of the runner's prior own fumbles that were retained \\
+\texttt{opp\_points\_after} & Points scored by the opponent before the fumbling team's next offensive play \\
+\texttt{early\_pick}, \texttt{undrafted}, \texttt{experience} & Drafted in rounds 1--2; undrafted; seasons since rookie season \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,0 +1,19 @@
+\begin{table}[htbp]\centering\small
+\caption{Effect of losing the fumble on the change in carry share (percentage points)}
+\label{tab:main}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & n & clusters & estimate & se & ci\_low & ci\_high & p\_value & outcome\_mean\_ref \\
+specification &  &  &  &  &  &  &  &  \\
+\midrule
+Broad: unadjusted & 681 & 257 & -9.426 & 2.478 & -14.307 & -4.546 & 0.000 & -3.750 \\
+Broad: covariates & 639 & 235 & -9.121 & 2.380 & -13.811 & -4.432 & 0.000 & -4.538 \\
+Broad: covariates + season \& team FE & 639 & 235 & -9.277 & 2.502 & -14.207 & -4.347 & 0.000 & -4.538 \\
+Broad: + player FE & 639 & 235 & -6.882 & 3.744 & -14.258 & 0.494 & 0.067 & -4.538 \\
+Strict: unadjusted & 544 & 230 & -11.496 & 3.475 & -18.343 & -4.648 & 0.001 & -1.681 \\
+Strict: covariates & 507 & 207 & -10.850 & 3.216 & -17.190 & -4.510 & 0.001 & -2.830 \\
+Strict: covariates + season \& team FE & 507 & 207 & -12.099 & 3.351 & -18.707 & -5.491 & 0.000 & -2.830 \\
+Strict: + player FE & 507 & 207 & -11.504 & 5.560 & -22.466 & -0.542 & 0.040 & -2.830 \\
+\bottomrule
+\end{tabular}
+\end{table}

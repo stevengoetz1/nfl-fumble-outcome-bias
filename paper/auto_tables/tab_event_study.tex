@@ -1,0 +1,17 @@
+\begin{table}[htbp]\centering\small
+\caption{Event-study coefficients (Lost x window; reference = previous five carries)}
+\label{tab:es}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & n & clusters & estimate & se & ci\_low & ci\_high & p\_value & events\_in\_window \\
+specification &  &  &  &  &  &  &  &  \\
+\midrule
+All available events: Lost x earlier5 & 1700 & 230 & -7.265 & 4.680 & -16.486 & 1.955 & 0.122 & 277 \\
+All available events: Lost x next5 & 1700 & 230 & -11.496 & 4.220 & -19.811 & -3.180 & 0.007 & 544 \\
+All available events: Lost x later5 & 1700 & 230 & -9.987 & 4.302 & -18.463 & -1.510 & 0.021 & 335 \\
+Balanced panel (all four windows): Lost x earlier5 & 568 & 101 & -5.422 & 6.911 & -19.133 & 8.289 & 0.435 & 142 \\
+Balanced panel (all four windows): Lost x next5 & 568 & 101 & -5.093 & 6.967 & -18.916 & 8.729 & 0.466 & 142 \\
+Balanced panel (all four windows): Lost x later5 & 568 & 101 & -9.490 & 7.361 & -24.093 & 5.114 & 0.200 & 142 \\
+\bottomrule
+\end{tabular}
+\end{table}

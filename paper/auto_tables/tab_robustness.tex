@@ -1,0 +1,26 @@
+\begin{table}[htbp]\centering\small
+\caption{Robustness of the main estimate (broad sample unless noted; percentage points)}
+\label{tab:robust}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & n & clusters & estimate & se & ci\_low & ci\_high & p\_value & outcome\_mean\_ref \\
+specification &  &  &  &  &  &  &  &  \\
+\midrule
+3-carry post window & 684 & 239 & -9.924 & 2.713 & -15.269 & -4.579 & 0.000 & -5.098 \\
+10-carry post window & 396 & 188 & -8.856 & 2.747 & -14.275 & -3.438 & 0.001 & -4.740 \\
+Immediate next 5 carries (any possession) & 639 & 235 & -8.190 & 2.491 & -13.097 & -3.284 & 0.001 & -5.630 \\
+Quarters 1–2 only & 375 & 178 & -3.681 & 3.514 & -10.615 & 3.254 & 0.296 & -8.759 \\
+Quarter 3 only & 264 & 155 & -13.012 & 3.765 & -20.450 & -5.574 & 0.001 & 1.188 \\
+Quarter 4 (excluded from main sample) & 68 & 55 & -23.680 & 16.718 & -57.196 & 9.837 & 0.162 & -5.833 \\
+2010–2017 & 366 & 141 & -9.571 & 3.622 & -16.731 & -2.410 & 0.009 & -5.669 \\
+2018–2025 & 273 & 122 & -9.672 & 3.963 & -17.518 & -1.826 & 0.016 & -3.243 \\
+Game-clustered SEs & 639 & 621 & -9.277 & 2.559 & -14.302 & -4.252 & 0.000 & -4.538 \\
+Longer-history subsample, baseline & 342 & 179 & -8.908 & 3.752 & -16.312 & -1.503 & 0.019 & -2.754 \\
+  + earlier-window share \& prior carries & 342 & 179 & -7.019 & 3.378 & -13.685 & -0.353 & 0.039 & -2.754 \\
+Players with a prior fumble: + prior own-recovery rate & 500 & 189 & -8.270 & 2.850 & -13.892 & -2.648 & 0.004 & -4.362 \\
+Diagnostic: + opponent points after turnover & 639 & 235 & -9.228 & 2.978 & -15.095 & -3.361 & 0.002 & -4.538 \\
+Pre-trend (broad): pre5 − earlier5 \textasciitilde \space lost & 354 & 187 & 6.293 & 3.233 & -0.085 & 12.671 & 0.053 & -0.552 \\
+Pre-trend (strict): pre5 − earlier5 \textasciitilde \space lost & 277 & 155 & 7.800 & 4.345 & -0.782 & 16.383 & 0.075 & -2.059 \\
+\bottomrule
+\end{tabular}
+\end{table}

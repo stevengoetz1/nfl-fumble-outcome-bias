@@ -1,0 +1,18 @@
+\begin{table}[htbp]\centering\small
+\caption{Difference-in-differences estimates and neighbouring estimators (strict sample, pp)}
+\label{tab:did}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & n & clusters & estimate & se & ci\_low & ci\_high & p\_value \\
+specification &  &  &  &  &  &  &  \\
+\midrule
+Post-only: share after \textasciitilde \space Lost & 544 & 230 & -7.523 & 3.524 & -14.465 & -0.580 & 0.034 \\
+2x2 DiD: Lost x Post (stacked before/after) & 1088 & 230 & -11.496 & 3.477 & -18.346 & -4.645 & 0.001 \\
+DiD on the change score (identical to 2x2) & 544 & 230 & -11.496 & 3.475 & -18.343 & -4.648 & 0.001 \\
+DiD + covariates + season \& team FE (no baseline share) & 507 & 207 & -11.252 & 3.734 & -18.613 & -3.890 & 0.003 \\
+DiD + covariates + FE, conditioning on baseline share (preferred) & 507 & 207 & -12.099 & 3.351 & -18.707 & -5.491 & 0.000 \\
+Lagged-outcome (ANCOVA): share after \textasciitilde \space Lost + share before & 544 & 230 & -10.047 & 3.080 & -16.115 & -3.979 & 0.001 \\
+DiD measured from the earlier window: (after − carries 6–10 before) \textasciitilde \space Lost & 277 & 155 & -4.080 & 3.941 & -11.866 & 3.706 & 0.302 \\
+\bottomrule
+\end{tabular}
+\end{table}
