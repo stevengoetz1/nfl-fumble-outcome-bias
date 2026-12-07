@@ -12,4 +12,4 @@ The design is a **difference-in-differences** around the fumble (treated: defens
 
 ## Data
 
-Public [nflverse](https://github.com/nflverse/nflverse-data) play-by-play, rosters, snap counts and FTN charting, regular seasons 2010–2025.
+Public [nflverse](https://github.com/nflverse/nflverse-data) play-by-play, rosters and snap counts, regular seasons 2010–2025.
