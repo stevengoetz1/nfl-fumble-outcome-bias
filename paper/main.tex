@@ -1,47 +1,57 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 
-% ---------- packages ----------
+% ---------- packages (formatted to match "Prospectus Draft SG") ----------
 \usepackage[margin=1in]{geometry}
 \usepackage{setspace}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{threeparttable}
 \usepackage{natbib}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\hypersetup{colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black}
-\graphicspath{{figures/}}
-\setstretch{1.08}
-\captionsetup{font=small, labelfont=bf}
 \usepackage{etoolbox}
+\AtBeginEnvironment{table}{\singlespacing}
+\AtBeginEnvironment{figure}{\singlespacing}
 \AtBeginEnvironment{tabular}{\footnotesize}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{2pt}
+\titlespacing*{\subsection}{0pt}{6pt}{1pt}
+\titlespacing*{\paragraph}{0pt}{3pt}{1em}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{8pt}
+\graphicspath{{figures/}}
+\captionsetup{font=small, labelfont=bf}
 \newcommand{\pp}{percentage points}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-\title{\textbf{Fooled by the Bounce?\\ Outcome Bias in NFL Running-Back Workload After Fumbles}}
-\author{\todo{Your name}\\ \todo{Course, institution}}
-\date{Draft of \today}
-
 \begin{document}
-\maketitle
 
-\begin{abstract}
-\noindent
-When a running back fumbles, which team ends up with the ball is largely a matter of luck. A coach who is evaluating the runner's ball security should therefore respond to the fumble, not to the bounce. Using every regular-season NFL play from 2010 to 2025 (nflverse play-by-play data), I construct 681 running-back fumbles in the first three quarters and estimate a difference-in-differences: the change in the runner's share of his team's rushing attempts from before to after the fumble, for fumbles the defense recovered (treated) relative to fumbles a teammate recovered (control). The simple difference-in-differences is $-11.5$ \pp{}; with pre-event controls, losing the ball is associated with an additional drop of 12.1 \pp{} in the runner's share of his team's next five carries (95\% CI $[-18.7,-5.5]$; player-clustered), equivalent to roughly one lost carry in five. An event-study version shows the gap opening immediately after the fumble and persisting through the following five carries. The recovery outcome is unpredictable from pre-event information (cross-validated AUC $\approx 0.5$), does not predict the runner's future fumble rate, and does not predict worse efficiency on his subsequent carries, so the response is difficult to rationalize as Bayesian updating or as a reaction to a shaken player. The gap is largest for third-quarter fumbles, appears larger for later-round and less established players, and disappears by the next game. The results add play-level, player-specific evidence of outcome bias to a literature that has relied on narrow wins and losses.
-\end{abstract}
+% ------------------------- Title page (not counted) -------------------
+\begin{titlepage}
+\centering
+\vspace*{1.6in}
+{\LARGE Fooled by the Bounce?\\[6pt] Outcome Bias in NFL Running-Back Workload After Fumbles\par}
+\vspace{0.6in}
+{\large ECO 316 Final Paper\par}
+\vspace{0.6in}
+{\large Steven Goetz\par}
+\vspace{0.15in}
+{\large Department of Economics, Princeton University\par}
+\vspace{0.15in}
+{\large \today\par}
+\vfill
+% Add your honor pledge and signature here, as on the prospectus title page.
+\vspace{0.8in}
+\end{titlepage}
 
-\vspace{1em}
-\noindent\textbf{Keywords:} outcome bias; behavioral economics; sports analytics; personnel decisions; NFL.
-
-\newpage
-
-% =====================================================================
-
+\setcounter{page}{1}
+\doublespacing
 
 % =====================================================================
 \section{Introduction}
