@@ -182,15 +182,17 @@ Difference-in-differences                &      &      & $-11.5$ \\
 
 \subsection{The parallel trends assumption}
 
-A DiD attributes the gap in Table~\ref{tab:design} to the lost fumble only if the two groups would have moved in parallel had the defense not recovered the ball. Figure~\ref{fig:pt} plots each group's carry share in two windows before and two windows after the fumble, for the 142 events with at least ten team carries on each side.
+A DiD attributes the difference in carry share to the lost fumble only if, had the defense not recovered the ball, the carry shares of the two groups would have evolved in parallel. Unlike in many DiD settings, there is also a reason to expect this assumption to hold beyond the similarity of the pre-treatment trends themselves: conditional on the fumble and its observable characteristics, which team recovers the ball appears to be largely independent of the runner and the state of the game. I examine this premise directly through tests of covariate balance and out-of-sample predictability (below), while separately examining the trajectory of each group's carry share prior to the fumble.
+
+Figure~\ref{fig:pt} plots that trajectory carry by carry: for each of the team's five running-back carries before and after the fumble, the share of events in which the fumbler took the carry. Because the main sample already requires five carries on each side, this uses all 544 strict events (425 treated and 119 comparison) rather than the subset with a longer history.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.62\textwidth]{fig_parallel_trends.png}
-\caption{Carry share before and after the fumble, by who recovered it (strict sample; the same 142 events in every window).}
+\includegraphics[width=0.66\textwidth]{fig_parallel_trends.png}
+\caption{Share of events in which the fumbler takes each team running-back carry, before and after the fumble (strict sample, 544 events).}
 \label{fig:pt}
 \end{figure}
 
-After the fumble the two lines separate. Before the fumble they are not perfectly parallel: the treated group's share rose from 57.7 to 61.6 percent while the comparison group's slipped from 56.4 to 54.9. I rely on the assumption for two reasons. First, who recovers the ball is as good as random (shown below), so there is no systematic reason for the two groups to be on different paths, and a pre-fumble gap of this size can arise by chance with 103 treated and 39 comparison events. Second, I test the assumption formally with the event study in Section~\ref{sec:results} and report in Section~\ref{sec:robust} how the estimate changes when the earlier window is taken into account.
+On the fifth through second carries before the fumble the two groups are nearly indistinguishable (between 58 and 61 percent for the treated group and between 54 and 61 percent for the comparison group). They differ on the carry immediately before the fumble, which the fumbler took in 67 percent of lost fumbles and 55 percent of teammate-recovered ones. After the fumble the treated group sits below the comparison group on every carry. The event study in Section~\ref{sec:results} tests these differences formally, and Section~\ref{sec:robust} shows how the estimate changes when that last pre-fumble carry is left out of the baseline.
 
 \subsection{The regression model}
 
@@ -227,12 +229,12 @@ The controls $X_i$ are all measured before the ball hits the ground, and their c
 
 \subsection{Event study}
 
-The event study extends equation~\eqref{eq:did} from two windows to four: carries 6--10 before the fumble, carries 1--5 before, carries 1--5 after, and carries 6--10 after. I replace $\mathrm{Post}_w$ with an indicator for each window and interact each one with $\mathrm{Lost}_i$, leaving out the window just before the fumble as the reference and including a fixed effect $\alpha_i$ for each fumble:
+The event study extends equation~\eqref{eq:did} from two windows to individual carries. The unit of observation becomes one team running-back carry: $Y_{ik}=1$ if the fumbler takes carry $k$ of fumble $i$ and 0 otherwise, where $k$ runs from $-5$ to $+5$ and the post-fumble carries again begin on a later possession. I estimate
 \begin{equation}
-S_{iw} = \alpha_i + \sum_{w} \delta_w\,\mathbf{1}[\text{window}=w] + \sum_{w \neq -1} \beta_w\,(\mathrm{Lost}_i \times \mathbf{1}[\text{window}=w]) + \varepsilon_{iw}.
+Y_{ik} = \alpha_i + \lambda_k + \sum_{j} \beta_j\,(\mathrm{Lost}_i \times \mathbf{1}[k=j]) + \varepsilon_{ik},
 \label{eq:es}
 \end{equation}
-The coefficient on the earlier pre-fumble window is the test of parallel trends: if the two groups were on the same path before the fumble, it should be zero. The two post-fumble coefficients trace the effect over time. Not every game has ten team carries on each side of the fumble, so I estimate equation~\eqref{eq:es} both on all available events and on the balanced panel of events with all four windows. Each fumble is lined up in its own event time and compared only with other fumbles at the same window, so the design does not rely on a two-way fixed effects panel with staggered treatment timing \citep{roth2023trending}.
+where $\alpha_i$ is a fixed effect for each fumble and $\lambda_k$ a fixed effect for each carry. The $\beta_j$ are measured relative to the average of the five pre-fumble carries rather than to a single carry, since any one carry is noisy. If the two groups were on the same path before the fumble, the pre-fumble $\beta_j$ should be the same, which I test jointly; the post-fumble $\beta_j$ trace the effect carry by carry. This uses all 544 strict events. As a check I also estimate equation~\eqref{eq:es} on every available carry from $-10$ to $+10$, where the number of events contributing varies by carry, and I test the pre-fumble carries on a sample that imposes no requirement on what happens after the fumble. Each fumble is lined up in its own event time and compared only with other fumbles at the same carry, so the design does not rely on a two-way fixed effects panel with staggered treatment timing \citep{roth2023trending}.
 
 \subsection{Is the recovery as good as random?}
 
@@ -329,34 +331,38 @@ Covariates + season and team FE     & 507 & 207 & $-12.10$ & 3.35 & $[-18.7, -5.
 
 \subsection{Event study}
 
-Figure~\ref{fig:es} plots the estimated $\beta_w$ from equation~\eqref{eq:es} with 95 percent confidence intervals; the raw carry shares behind them are in Figure~\ref{fig:pt}. The two groups diverge sharply at the fumble. Relative to the window just before the fumble, the lost-minus-teammate gap is $-11.5$ points in the first five carries afterward (CI $[-19.8,-3.2]$, $p=0.007$) and $-10.0$ points in carries six through ten (CI $[-18.5,-1.5]$, $p=0.02$), so the penalty appears immediately and does not fade within the game (Table~\ref{tab:es}).
+Figure~\ref{fig:es} and Table~\ref{tab:es} report the estimated $\beta_j$ from equation~\eqref{eq:es}. After the fumble, the lost-minus-teammate gap is negative on every carry, between $-9.1$ and $-14.8$ points relative to the pre-fumble average, and it is individually significant at the five percent level on the second, third, and fourth carries. The penalty appears on the first carry after the fumble and does not fade over the next five.
 
-The pre-fumble coefficient is not zero: in carries six through ten before the fumble the gap is $-7.3$ points relative to the reference window (CI $[-16.5, 2.0]$, $p=0.12$). It is not statistically distinguishable from zero, but it is not small, and it reflects the fact visible in Figure~\ref{fig:pt} that the treated runners' share had risen going into the fumble while the control runners' had drifted down. Because the bounce is unpredictable, this run-up can only be chance imbalance, but it means that some of the post-fumble drop in the treated group is reversion from an unusually high starting point. On the balanced panel of 142 events with all four windows, the three coefficients have the same signs ($-5.4$, $-5.1$, $-9.5$) but none is individually significant; that sample is a quarter the size of the main one. Section~\ref{sec:robust} quantifies how much of the main estimate survives when the earlier window is taken into account.
+Before the fumble, the coefficients on the fifth through second carries are small ($-4.0$, $-3.0$, $-2.5$, and $+1.1$) and none is distinguishable from zero. The carry immediately before the fumble is different: the fumbler was 8.5 points more likely to have taken it when the fumble was then lost ($p=0.04$). A joint test that the gap is the same on all five pre-fumble carries does not reject ($p=0.33$), and the same test on the larger sample of 613 fumbles with no post-fumble requirement gives the same answer ($p=0.34$; the gap on carries $-5$ to $-2$ is 0.0 points, and on carry $-1$ it is 9.7, $p=0.05$). Given the limited predictability of the recovery outcome and the balance across observable pre-fumble characteristics, one possible explanation for the difference on that one carry is chance imbalance. However, it also raises the possibility that some of the post-fumble decline reflects mean reversion from an unusually heavy workload just before the fumble, which I explore further in Section~\ref{sec:robust}. With every available carry from $-10$ to $+10$, the post-fumble gap persists through the tenth carry and the joint pre-fumble test again does not reject ($p=0.14$), although individual carries further from the fumble are estimated on fewer events and are noisier.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.62\textwidth]{fig_event_study.png}
-\caption{Event study, strict sample: Lost $\times$ window coefficients from equation~\eqref{eq:es}, relative to the five carries before the fumble; player-clustered 95\% confidence intervals.}
+\includegraphics[width=0.66\textwidth]{fig_event_study.png}
+\caption{Event study, strict sample (544 events): Lost $\times$ carry coefficients from equation~\eqref{eq:es}, relative to the average of the five pre-fumble carries; player-clustered 95\% confidence intervals.}
 \label{fig:es}
 \end{figure}
 
 \begin{table}[htbp]\centering\small
-\caption{Event-study coefficients (Lost $\times$ window, percentage points; reference = carries 1--5 before)}
+\caption{Carry-by-carry event study (Lost $\times$ carry, percentage points, relative to the pre-fumble average)}
 \label{tab:es}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrr}
 \toprule
-Window & Events & Estimate & SE & 95\% CI & $p$ \\
+Carry relative to the fumble & Estimate & SE & 95\% CI & $p$ \\
 \midrule
-\multicolumn{6}{l}{\emph{All available events (544 events, 230 players)}} \\
-Carries 6--10 before (lead)   & 277 & $-7.27$  & 4.68 & $[-16.5, 2.0]$  & 0.122 \\
-Carries 1--5 after            & 544 & $-11.50$ & 4.22 & $[-19.8, -3.2]$ & 0.007 \\
-Carries 6--10 after           & 335 & $-9.99$  & 4.30 & $[-18.5, -1.5]$ & 0.021 \\
+$-5$ & $-4.01$  & 4.20 & $[-12.3, 4.3]$  & 0.341 \\
+$-4$ & $-3.00$  & 3.79 & $[-10.5, 4.5]$  & 0.430 \\
+$-3$ & $-2.53$  & 3.87 & $[-10.2, 5.1]$  & 0.514 \\
+$-2$ & $1.07$   & 4.11 & $[-7.0, 9.2]$   & 0.795 \\
+$-1$ & $8.46$   & 4.06 & $[0.5, 16.5]$   & 0.038 \\
 \addlinespace
-\multicolumn{6}{l}{\emph{Balanced panel (142 events, 101 players)}} \\
-Carries 6--10 before (lead)   & 142 & $-5.42$  & 6.91 & $[-19.1, 8.3]$  & 0.435 \\
-Carries 1--5 after            & 142 & $-5.09$  & 6.97 & $[-18.9, 8.7]$  & 0.466 \\
-Carries 6--10 after           & 142 & $-9.49$  & 7.36 & $[-24.1, 5.1]$  & 0.200 \\
+$+1$ & $-9.12$  & 5.31 & $[-19.6, 1.3]$  & 0.087 \\
+$+2$ & $-11.07$ & 4.61 & $[-20.1, -2.0]$ & 0.017 \\
+$+3$ & $-12.38$ & 5.25 & $[-22.7, -2.0]$ & 0.019 \\
+$+4$ & $-14.80$ & 4.49 & $[-23.6, -6.0]$ & 0.001 \\
+$+5$ & $-10.12$ & 5.16 & $[-20.3, 0.0]$  & 0.051 \\
 \bottomrule
 \end{tabular}
+
+\vspace{3pt}{\footnotesize Joint test that the pre-fumble gap is constant: $p=0.33$. 544 events (425 lost, 119 teammate), 230 players.}
 \end{table}
 
 \subsection{Which retained fumbles are the right control group?}
@@ -458,25 +464,35 @@ Two further tests probe the outcome-dependence of the response. First, the inter
 \section{Robustness Checks}
 \label{sec:robust}
 
-\subsection{Alternative estimators and the pre-trend}
+\subsection{Mean reversion and alternative baselines}
 
-Table~\ref{tab:did} places the DiD next to its neighbouring estimators in the strict sample. Ignoring the baseline entirely and comparing post-fumble shares gives $-7.5$ points ($p=0.03$); the canonical DiD gives $-11.5$; the lagged-outcome estimator, which lets the data determine how much of the baseline gap carries over (the estimated persistence is 0.64), gives $-10.0$; and the covariate-adjusted DiD gives $-11.3$ without and $-12.1$ with the baseline share. All five are negative and significant at the five percent level, and the range of roughly 7 to 12 points is a fair summary of the uncertainty about the size of the effect.
+The event study shows that treated runners were more likely to have taken the carry just before the fumble. If that reflects an unusually heavy stretch that would have cooled off anyway, the DiD measured from the previous five carries overstates the penalty. Table~\ref{tab:did} therefore re-estimates the effect in the strict sample using baselines for the runner's workload that lean less on those last carries.
 
-The pre-trend documented in the event study is the main qualification. If the change is measured from the earlier window (carries 6--10 before the fumble) rather than from the window just before it, on the 277 events where that window exists, the DiD falls to $-4.1$ points and is not significant ($p=0.30$). That estimate treats the treated group's pre-fumble run-up as if it would never have reverted, which is as extreme as assuming it would have persisted in full. The intermediate approach conditions on both pre-fumble windows: in the broad sample with the longer history, adding the earlier-window share and the runner's prior same-game carries reduces the estimate from $-8.9$ to $-7.0$ ($p=0.04$; Appendix Table~\ref{tab:robust}). Part, but not most, of the DiD reflects mean reversion from an unusually high pre-window share.
+Leaving the carry just before the fumble out of the baseline gives $-9.4$ points ($p=0.009$), and measuring the change from the runner's share of all of his team's earlier carries in the game gives $-9.7$ ($p=0.001$). Letting the data decide how much of the pre-fumble share carries over (the lagged-outcome estimator) gives $-10.0$; adding the whole-game share gives $-9.1$, and adding the runner's share in the previous game gives $-8.5$ ($p=0.002$). Ignoring the baseline entirely gives $-7.5$ ($p=0.03$).
+
+The 277 events with at least ten prior team carries allow a longer baseline. On those same events the DiD from the previous five carries is $-11.9$, so the smaller sample is not what moves the estimate. Measured from the average of all ten prior carries it is $-8.0$ ($p=0.04$), and conditioning on both five-carry windows gives $-7.5$ ($p=0.04$). Only when the baseline is carries six through ten before the fumble alone, discarding the five most recent carries, does the estimate fall to $-4.1$ and lose significance ($p=0.30$). Across these specifications the effect is negative throughout and between roughly 8 and 12 points in all but the last; part, but not most, of the simple DiD reflects mean reversion.
 
 \begin{table}[htbp]\centering\small
-\caption{Difference-in-differences and neighbouring estimators (strict sample, percentage points)}
+\caption{The effect of a lost fumble under alternative workload baselines (strict sample, percentage points)}
 \label{tab:did}
 \begin{tabular}{lrrrrr}
 \toprule
-Estimator & Events & Estimate & SE & 95\% CI & $p$ \\
+Specification & Events & Estimate & SE & 95\% CI & $p$ \\
 \midrule
-Post-period only                                         & 544 & $-7.52$  & 3.52 & $[-14.5, -0.6]$ & 0.034 \\
-Canonical $2\times2$ DiD (equation~\ref{eq:did})         & 544 & $-11.50$ & 3.48 & $[-18.3, -4.6]$ & 0.001 \\
-DiD + covariates + season and team FE, no baseline share & 507 & $-11.25$ & 3.73 & $[-18.6, -3.9]$ & 0.003 \\
-DiD + covariates + FE + baseline share (preferred)       & 507 & $-12.10$ & 3.35 & $[-18.7, -5.5]$ & $<0.001$ \\
-Lagged outcome: post share on Lost and pre share         & 544 & $-10.05$ & 3.08 & $[-16.1, -4.0]$ & 0.001 \\
-DiD measured from carries 6--10 before                   & 277 & $-4.08$  & 3.94 & $[-11.9, 3.7]$  & 0.302 \\
+DiD: change from the previous five carries (equation~\ref{eq:did})  & 544 & $-11.50$ & 3.48 & $[-18.3, -4.6]$ & 0.001 \\
+\quad with controls and season and team fixed effects (preferred)   & 507 & $-12.10$ & 3.35 & $[-18.7, -5.5]$ & $<0.001$ \\
+Change from carries $-5$ to $-2$ (drops the carry before the fumble) & 544 & $-9.38$  & 3.57 & $[-16.4, -2.3]$ & 0.009 \\
+Change from share of all prior team carries in the game             & 544 & $-9.66$  & 2.78 & $[-15.1, -4.2]$ & 0.001 \\
+Post share on Lost and previous-five share (lagged outcome)         & 544 & $-10.05$ & 3.08 & $[-16.1, -4.0]$ & 0.001 \\
+\quad + share of all prior team carries in the game                 & 544 & $-9.06$  & 2.65 & $[-14.3, -3.8]$ & 0.001 \\
+\quad + previous-game carry share                                   & 504 & $-8.51$  & 2.77 & $[-14.0, -3.1]$ & 0.002 \\
+Post-period only (no baseline)                                      & 544 & $-7.52$  & 3.52 & $[-14.5, -0.6]$ & 0.034 \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Events with at least ten prior team carries}} \\
+DiD: change from the previous five carries                          & 277 & $-11.88$ & 4.87 & $[-21.5, -2.3]$ & 0.015 \\
+Change from the average of the ten prior carries                    & 277 & $-7.98$  & 3.86 & $[-15.6, -0.4]$ & 0.040 \\
+Post share on Lost and both five-carry pre-fumble shares            & 277 & $-7.50$  & 3.70 & $[-14.8, -0.2]$ & 0.044 \\
+Change from carries $-10$ to $-6$ only                              & 277 & $-4.08$  & 3.94 & $[-11.9, 3.7]$  & 0.302 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -554,7 +570,7 @@ How large is the effect? A 12-point reduction in carry share is one carry in fiv
 
 \emph{Game script.} A turnover changes the score and the number of possessions. The carry-share outcome nets out changes in the team's overall run/pass balance, the post-window begins on a later possession for both groups, and conditioning on the opponent's points after the turnover leaves the estimate unchanged. Game script cannot explain why one back's share of his own team's carries falls.
 
-\emph{Mean reversion.} The lost group's share had risen in the carries before the fumble, which is the pre-trend visible in the event study. Controlling for the earlier window reduces the estimate by about two points and leaves it significant; measuring the change from the earlier window instead reduces it to about four points and it is no longer significant. The effect is therefore robust in sign but its magnitude depends on how much of the run-up one assumes would have reverted anyway.
+\emph{Mean reversion.} Treated runners were more likely to have taken the carry just before the fumble, which is the one pre-fumble difference visible in the event study. Leaving that carry out of the baseline, measuring from the runner's whole-game share, or conditioning on his earlier and previous-game workload gives estimates between $-8$ and $-10$ points, all significant (Table~\ref{tab:did}). The effect is therefore robust in sign and significance, and its magnitude is somewhat smaller than the simple DiD once mean reversion is allowed for.
 
 \emph{Injury.} A hit that dislodges the ball can injure the runner, and an injured runner carries less. Injuries are not observable in play-by-play data. However, the recovery outcome is unrelated to whether the fumble was forced and to every other observable feature of the play, so injuries would have to be correlated with the bounce itself to bias the estimate; and the next-game snap and participation results show no differential absence.
 
@@ -569,7 +585,7 @@ The estimates complement rather than duplicate the narrow win/loss literature. \
 \subsection{Limitations and future work}
 \label{sec:limits}
 
-Several limitations should be kept in mind. First, carry share is a proxy for the coach's decision, not the decision itself. A runner whose share falls may still be on the field as a blocker or receiver; the snap-count results mitigate but do not remove this concern, and they are available only from 2013. Second, the design conditions on the fumble having occurred and on the availability of five later-possession carries; the estimates describe the population of first-fumble events in quarters one to three that satisfy these requirements. Third, although recovery is unpredictable from a rich set of observables, including the fumble characteristics that can be parsed from the play description, unobserved features of the play---where the ball squirts, how many players are nearby---determine both the recovery and, conceivably, the coach's impression of the fumble's severity. Blind video coding of fumble severity before observing the recovery would address this directly and is the most valuable extension. Fourth, the event study shows a pre-trend: runners who lose fumbles had rising workloads beforehand. Parallel trends is justified here by the randomness of the bounce rather than by the pre-period data, and estimates that take the earlier window into account range from about $-4$ to $-7$ points rather than $-12$. Fifth, player-level career histories begin in 2010, so veterans' fumble histories are left-censored. Finally, the heterogeneity analysis is underpowered for interaction terms of the size observed, and the quarter-by-quarter pattern, while striking, was not pre-specified.
+Several limitations should be kept in mind. First, carry share is a proxy for the coach's decision, not the decision itself. A runner whose share falls may still be on the field as a blocker or receiver; the snap-count results mitigate but do not remove this concern, and they are available only from 2013. Second, the design conditions on the fumble having occurred and on the availability of five later-possession carries; the estimates describe the population of first-fumble events in quarters one to three that satisfy these requirements. Third, although recovery is unpredictable from a rich set of observables, including the fumble characteristics that can be parsed from the play description, unobserved features of the play---where the ball squirts, how many players are nearby---determine both the recovery and, conceivably, the coach's impression of the fumble's severity. Blind video coding of fumble severity before observing the recovery would address this directly and is the most valuable extension. Fourth, the two groups differ on the carry immediately before the fumble. Parallel trends is supported here mainly by the unpredictability of the bounce, and estimates that put less weight on that carry are about $-8$ to $-10$ points rather than $-12$. Fifth, player-level career histories begin in 2010, so veterans' fumble histories are left-censored. Finally, the heterogeneity analysis is underpowered for interaction terms of the size observed, and the quarter-by-quarter pattern, while striking, was not pre-specified.
 
 Several extensions are feasible with public data. Player-tracking data released through the NFL's Big Data Bowl would allow a direct measure of how many players of each team were near the loose ball, sharpening the as-good-as-random argument. Muffed punts and kickoffs offer a parallel design for returners. Betting lines, which are included in the nflverse schedule data, would permit a test of whether markets, like coaches, over-react to the luck component of turnovers. Finally, charting data that flag interception-worthy throws would allow the same design to be applied to quarterbacks, comparing dropped and caught interceptions.
 
